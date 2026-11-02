@@ -150,8 +150,15 @@ const oddsConsistency: Check = async () => {
   const buf = s.find((t) => t.teamAbbrev.default === 'BUF');
   if (!buf) return fail('Sabres missing from standings');
   const model = Math.round(getPlayoffProbability(buf, s));
-  const card = await (await get(`${SITE}/api/home/team/sabres`)).json();
-  const diff = Math.abs((card.odds ?? -100) - model);
+  const fetchCard = async () => (await get(`${SITE}/api/home/team/sabres`)).json();
+  let card = await fetchCard();
+  let diff = Math.abs((card.odds ?? -100) - model);
+  // The card is ISR-cached, so a quiet night can hand back a stale copy; that request kicks off the rebuild.
+  if (diff > 1) {
+    await new Promise((r) => setTimeout(r, 8000));
+    card = await fetchCard();
+    diff = Math.abs((card.odds ?? -100) - model);
+  }
   return diff <= 1 ? ok(`Home card and model agree on the Sabres (${model}%)`) : fail(`Sabres odds disagree: home card ${card.odds}%, model ${model}%`);
 };
 
