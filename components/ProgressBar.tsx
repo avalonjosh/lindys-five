@@ -91,6 +91,7 @@ function SeasonSection({
   seasonLabel,
   projectionReady = true,
   oddsReady = true,
+  paceView = false,
 }: {
   stats: SeasonStats;
   isGoatMode: boolean;
@@ -118,8 +119,13 @@ function SeasonSection({
   seasonLabel?: string;
   projectionReady?: boolean;
   oddsReady?: boolean;
+  paceView?: boolean;
 }) {
   const { totalPoints, gamesPlayed, gamesRemaining, currentPace, projectedPoints, playoffTarget } = stats;
+  const showPace = paceView || isLastYear;
+  const tilePoints = paceView && gamesPlayed > 0
+    ? Math.round((totalPoints / gamesPlayed) * stats.totalGames)
+    : projectedPoints;
 
   // Team color classes - dynamically computed based on team colors
   const labelColor = isLastYear
@@ -377,9 +383,9 @@ function SeasonSection({
             borderColor: darkModeColors.border
           } : undefined}
         >
-          <div className={`text-xs font-semibold uppercase tracking-wide mb-1 ${labelColor}`} style={labelStyle}>Projected</div>
+          <div className={`text-xs font-semibold uppercase tracking-wide mb-1 ${labelColor}`} style={labelStyle}>{showPace ? 'On Pace For' : 'Projected'}</div>
           <div className={`text-2xl md:text-3xl font-bold flex items-center gap-2 ${valueColor}`} style={valueStyle}>
-            {projectionReady ? projectedPoints : '—'}
+            {projectionReady ? tilePoints : '—'}
             {isLastYear && projectedDiff !== 0 && (
               <span className={`text-sm font-semibold ${
                 teamId === 'sabres'
@@ -800,6 +806,13 @@ export default function ProgressBar({ stats, isGoatMode, yearOverYearMode, yearO
     [stats, teamAbbrev],
   );
 
+  // The vs Last Year view compares raw pace in both rows, so the diff reflects
+  // the two records rather than the model.
+  const paceStats = useMemo(
+    () => ({ ...stats, projectedPoints: stats.gamesPlayed > 0 ? Math.round((stats.totalPoints / stats.gamesPlayed) * stats.totalGames) : 0 }),
+    [stats],
+  );
+
   // Main probability uses position-aware model when cut line data available
   // 99% stays 99% until the NHL's clinch flag says otherwise.
   const probability = cutLineData
@@ -946,6 +959,7 @@ ${teamUrl}
           seasonLabel={seasonLabel}
           projectionReady={projectionReady}
           oddsReady={oddsReady}
+          paceView={!!lastSeasonStats}
         />
 
         {/* Share Button - positioned relative to current season section, hidden when playoff dropdown is open or in playoff mode */}
@@ -1087,7 +1101,7 @@ ${teamUrl}
             stats={lastSeasonStats}
             isGoatMode={isGoatMode}
             isLastYear={true}
-            currentYearStats={displayStats}
+            currentYearStats={paceStats}
             lastSeasonLabel={lastSeasonLabel}
             teamColors={teamColors}
             darkModeColors={darkModeColors}
