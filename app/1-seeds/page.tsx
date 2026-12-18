@@ -28,7 +28,7 @@ const title = 'Does Resting Starters Pay Off? Every NFL 1 Seed That Clinched Ear
 const description = `How all ${N} NFL 1 seeds since ${FIRST_SEASON} that clinched with a game or more to spare handled their last regular-season games, and how far each one went in the playoffs.`;
 
 export const metadata: Metadata = {
-  title,
+  title: '1 Seeds',
   description,
   alternates: { canonical: URL },
   openGraph: { title, description, type: 'article', url: URL, siteName: "Lindy's Five" },
