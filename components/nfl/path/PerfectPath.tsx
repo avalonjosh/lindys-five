@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PerfectPathData } from '@/lib/services/nflPerfectPath';
 import { ppShareQuery } from '@/lib/utils/perfectPathShare';
 import { createPerfectPath, ppLabel, ppOneIn, ppPct, type PPGame, type PPSim, type PPTeam } from '@/lib/utils/perfectPath';
@@ -13,6 +13,8 @@ const STORE = 'perfectpath';
 const NO_PICKS = [-1, -1, -1, -1];
 /** A seed branch is only offered when the team has at least this chance of it. */
 const BRANCH_MIN = 0.01;
+/** A newly chosen team opens on the wild card branch when its 1 seed chance is below this. */
+const ONE_SEED_DEFAULT_MIN = 0.1;
 
 /** Whether a branch (1 = 1 seed, 0 = wild card weekend) is offered. The likelier branch always stays open. */
 function branchOpen(br: [number, number], b: number) {
@@ -198,6 +200,7 @@ export default function PerfectPath({
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState('');
   const [sharing, setSharing] = useState(false);
+  const autoBranch = useRef(true);
 
   // Restore the last team and picks on this browser, then start.
   useEffect(() => {
@@ -205,6 +208,7 @@ export default function PerfectPath({
       const sv = JSON.parse(localStorage.getItem(STORE) || 'null');
       const f = sv ? T.findIndex((t) => t.ab === sv.f) : -1;
       if (f >= 0 && aliveSet.has(f) && Array.isArray(sv.p) && sv.p.length === 4) {
+        autoBranch.current = false;
         setF(f);
         setBranch(sv.b === 0 ? 0 : 1);
         setPicks(sv.p.map((ab: string | null) => (ab ? T.findIndex((t) => t.ab === ab) : -1)));
@@ -248,6 +252,10 @@ export default function PerfectPath({
     if (!S || !br) return;
     let b = branch;
     let p = picks;
+    if (autoBranch.current) {
+      autoBranch.current = false;
+      if (br[0] < ONE_SEED_DEFAULT_MIN && branchOpen(br, 0)) b = 0;
+    }
     if (!branchOpen(br, b)) {
       b = branchOpen(br, 1) ? 1 : 0;
       p = NO_PICKS;
@@ -332,6 +340,7 @@ export default function PerfectPath({
   };
   const chooseTeam = (i: number) => {
     setMode('');
+    autoBranch.current = true;
     setF(i);
     setBranch(1);
     setPicks(NO_PICKS);
