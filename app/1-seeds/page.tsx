@@ -221,14 +221,16 @@ export default function RestingStartersPage() {
     <div className="min-h-screen bg-white text-[#1c1c1c]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="border-b border-[#e4e4e2]" style={{ background: '#f5f5f4' }}>
-        <div className="mx-auto max-w-5xl px-4 py-6 md:py-10">
-          <div className="mb-4 text-center md:mb-6">
-            <Link href="/" className="inline-block">
-              <p className="text-xl font-bold text-[#5c5c5c] transition-colors hover:text-[#1c1c1c] md:text-2xl" style={FONT}>
+        <div className="border-b border-[#e2e3df]">
+          <div className="mx-auto max-w-5xl px-4 py-3 text-center md:py-4">
+            <Link href="/" className="inline-block align-middle">
+              <p className="text-xl font-bold leading-none text-[#5c5c5c] transition-colors hover:text-[#1c1c1c] md:text-2xl" style={FONT}>
                 Lindy&apos;s Five
               </p>
             </Link>
           </div>
+        </div>
+        <div className="mx-auto max-w-5xl px-4 pb-6 pt-6 md:pb-10 md:pt-8">
           <h1 className="text-4xl leading-none text-[#1c1c1c] md:text-6xl" style={FONT}>
             Does resting starters pay off in the playoffs?
           </h1>
