@@ -377,8 +377,6 @@ export default function PerfectPath({
   const mix = (c: string, n: number) => `color-mix(in srgb, ${c} ${n}%, #fff)`;
 
   const card = 'rounded-2xl border border-[#e4e4e2] bg-white p-3 sm:p-4';
-  const segBtn = (on: boolean) =>
-    `min-h-[34px] whitespace-nowrap border-l px-2.5 text-[13px] font-semibold leading-none first:border-l-0 disabled:opacity-50 sm:px-3 ${on ? 'text-white' : 'bg-white'}`;
   const groups = (['AFC', 'NFC'] as const).map((c) => ({
     c,
     list: data.alive
@@ -460,7 +458,7 @@ export default function PerfectPath({
       </div>
 
       <div className="my-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:my-5">
-        <div role="group" aria-label="Fill the bracket" className="inline-flex max-w-full overflow-hidden rounded-full border" style={{ borderColor: GOOD }}>
+        <div role="group" aria-label="Fill the bracket" className="flex flex-wrap justify-center gap-1">
           {(
             [
               ['dvoa', 'DVOA', () => fill('dvoa', (x) => dv(x.i) * 100 + T[x.i].rating / 1000, 0.01)],
@@ -474,9 +472,14 @@ export default function PerfectPath({
               aria-pressed={mode === k}
               disabled={busy}
               onClick={run}
-              className={segBtn(mode === k)}
-              style={{ borderColor: GOOD, color: mode === k ? '#fff' : GOOD, background: mode === k ? GOOD : undefined }}
+              className="inline-flex min-h-8 items-center justify-center gap-1 whitespace-nowrap rounded-md border px-1 py-1 text-xs text-[#1c1c1c] sm:gap-1.5 sm:px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1c1c] disabled:opacity-50"
+              style={{
+                background: mode === k ? '#ececea' : '#ffffff',
+                borderColor: mode === k ? '#5c5c58' : '#d6d6d3',
+                fontWeight: mode === k ? 600 : 500,
+              }}
             >
+              <i className="h-2 w-2 rounded-full bg-[#5c5c58]" />
               {label}
             </button>
           ))}
