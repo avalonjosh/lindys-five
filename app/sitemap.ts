@@ -80,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.95,
     },
     {
-      url: `${BASE_URL}/nfl/resting-starters`,
+      url: `${BASE_URL}/1-seeds`,
       changeFrequency: 'monthly',
       priority: 0.7,
     },

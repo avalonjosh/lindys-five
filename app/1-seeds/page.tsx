@@ -19,7 +19,7 @@ import {
 } from '@/lib/utils/nflOneSeeds';
 
 const BASE = 'https://www.lindysfive.com';
-const URL = `${BASE}/nfl/resting-starters`;
+const URL = `${BASE}/1-seeds`;
 const T = ONE_SEED_TEAMS;
 const N = T.length;
 

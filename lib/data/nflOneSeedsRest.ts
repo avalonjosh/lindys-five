@@ -1,7 +1,7 @@
 /**
  * NFL 1 seeds that clinched the top seed with a game or more to spare, 1990 on.
  * This is the only file to edit when the research is corrected: every count,
- * percentage, card and chart on /nfl/resting-starters is computed from it.
+ * percentage, card and chart on /1-seeds is computed from it.
  */
 
 /** How the starting QB was used in one game after clinching. */
