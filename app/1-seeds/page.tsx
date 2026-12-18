@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import SiteFooter from '@/components/SiteFooter';
 import NFLLogo from '@/components/nfl/resting/NFLLogo';
 import TeamCards from '@/components/nfl/resting/TeamCards';
@@ -201,91 +202,85 @@ export default function RestingStartersPage() {
     { big: `${pct(all['lost-first'], N)}%`, text: `lost their first playoff game (${all['lost-first']} of ${N})` },
   ];
 
-  const pill = 'rounded-lg bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow hover:shadow-md';
+  const pill = 'rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="border-b-4 shadow-xl" style={{ background: '#013369', borderBottomColor: '#D50A0A' }}>
-        <div className="mx-auto max-w-5xl px-4 py-8 text-center md:py-12">
-          <Link href="/" className="mb-2 inline-block">
-            <p className="text-xl font-bold text-white/70 transition-colors hover:text-white md:text-2xl" style={FONT}>
-              Lindy&apos;s Five
-            </p>
+      <header className="border-b border-gray-200" style={{ background: '#f5f5f4' }}>
+        <div className="mx-auto max-w-5xl px-4 py-6 md:py-10">
+          <Link
+            href="/"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-lg leading-none text-gray-900 shadow-sm transition-colors hover:bg-gray-100"
+            style={FONT}
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Lindy&apos;s Five
           </Link>
-          <h1 className="mb-3 text-3xl font-bold text-white md:text-5xl" style={FONT}>
+          <h1 className="text-4xl leading-none text-gray-900 md:text-6xl" style={FONT}>
             Does resting starters pay off in the playoffs?
           </h1>
-          <p className="mx-auto max-w-2xl text-base text-white/80 md:text-lg">
+          <p className="mt-3 max-w-3xl text-base text-gray-600 md:text-lg">
             Here&apos;s how all {N} NFL 1 seeds since {FIRST_SEASON} that clinched with a game or more to spare handled their last
             regular-season games, and how far each one went in the playoffs.
           </p>
+          <div className="mt-6">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              {figs.map((f) => (
+                <div key={f.text}>
+                  <b className="block text-5xl leading-none md:text-6xl" style={{ ...FONT, color: f.green ? '#1a7f3c' : '#111827' }}>
+                    {f.big}
+                  </b>
+                  <span className="mt-1 block text-sm text-gray-600">{f.text}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2">
+              {T.map((t) => {
+                const fs = FINISH_STYLE[t.finish];
+                const champ = t.finish === 'won-sb';
+                return (
+                  <div
+                    key={`${t.year}-${t.abbr}`}
+                    aria-label={champ ? `${t.year} ${t.name}, Super Bowl champion` : undefined}
+                    className="flex items-center gap-1.5 rounded-md px-1.5 py-1.5 text-xs leading-tight"
+                    style={{
+                      background: fs.bg,
+                      color: fs.text,
+                      border: champ ? `3px solid ${fs.border}` : `1px solid ${fs.bg}`,
+                      boxShadow: champ ? '0 0 0 3px rgba(14,138,62,.22), 0 3px 10px rgba(14,138,62,.35)' : undefined,
+                      fontWeight: champ ? 700 : 400,
+                    }}
+                  >
+                    <span className="rounded-full bg-white p-0.5">
+                      <NFLLogo abbr={t.abbr} year={t.year} size={22} />
+                    </span>
+                    <span>
+                      <b className="block text-base leading-none" style={FONT}>
+                        {t.year} {t.abbr}
+                      </b>
+                      {t.record}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            <OutcomeKey />
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a href="#bottom-line" className={pill}>Bottom line</a>
+              <a href="#every-team" className={pill}>Every team</a>
+              <a href="#strength-luck" className={pill}>Team quality vs luck</a>
+              <a href="#sources" className={pill}>Sources</a>
+              <Link href="/nfl/playoff-odds" className={`${pill} text-sabres-blue`}>NFL Playoff Odds</Link>
+              <Link href="/pick-the-bills" className={`${pill} text-sabres-blue`}>Pick the Bills</Link>
+            </div>
+          </div>
         </div>
       </header>
 
-      <nav aria-label="Breadcrumb" className="mx-auto max-w-5xl px-4 py-3 text-sm text-gray-500">
-        <Link href="/" className="hover:text-gray-700">Home</Link>
-        <span className="mx-2">/</span>
-        <Link href="/nfl/playoff-odds" className="hover:text-gray-700">NFL Playoff Odds</Link>
-        <span className="mx-2">/</span>
-        <span className="text-gray-600">Resting Starters</span>
-      </nav>
-
-      <main className="mx-auto max-w-5xl px-2 pb-10 sm:px-4">
-        <section className="mb-6 rounded-2xl border-2 border-gray-200 bg-white p-3 shadow-sm sm:p-6">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {figs.map((f) => (
-              <div key={f.text}>
-                <b className="block text-5xl leading-none md:text-6xl" style={{ ...FONT, color: f.green ? '#1a7f3c' : '#111827' }}>
-                  {f.big}
-                </b>
-                <span className="mt-1 block text-sm text-gray-600">{f.text}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2">
-            {T.map((t) => {
-              const fs = FINISH_STYLE[t.finish];
-              const champ = t.finish === 'won-sb';
-              return (
-                <div
-                  key={`${t.year}-${t.abbr}`}
-                  aria-label={champ ? `${t.year} ${t.name}, Super Bowl champion` : undefined}
-                  className="flex items-center gap-1.5 rounded-md px-1.5 py-1.5 text-xs leading-tight"
-                  style={{
-                    background: fs.bg,
-                    color: fs.text,
-                    border: champ ? `3px solid ${fs.border}` : `1px solid ${fs.bg}`,
-                    boxShadow: champ ? '0 0 0 3px rgba(14,138,62,.22), 0 3px 10px rgba(14,138,62,.35)' : undefined,
-                    fontWeight: champ ? 700 : 400,
-                  }}
-                >
-                  <span className="rounded-full bg-white p-0.5">
-                    <NFLLogo abbr={t.abbr} year={t.year} size={22} />
-                  </span>
-                  <span>
-                    <b className="block text-base leading-none" style={FONT}>
-                      {t.year} {t.abbr}
-                    </b>
-                    {t.record}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-          <OutcomeKey />
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            <a href="#bottom-line" className={pill}>Bottom line</a>
-            <a href="#every-team" className={pill}>Every team</a>
-            <a href="#strength-luck" className={pill}>Team quality vs luck</a>
-            <a href="#sources" className={pill}>Sources</a>
-            <Link href="/nfl/playoff-odds" className={`${pill} text-sabres-blue`}>NFL Playoff Odds</Link>
-            <Link href="/pick-the-bills" className={`${pill} text-sabres-blue`}>Pick the Bills</Link>
-          </div>
-        </section>
-
+      <main className="mx-auto max-w-5xl px-2 pb-10 pt-6 sm:px-4">
         <Section id="bottom-line">
           <H2>The bottom line, by scenario</H2>
           <p className="mt-1 text-sm text-gray-600 sm:text-base">
