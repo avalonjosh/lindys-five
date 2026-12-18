@@ -20,6 +20,7 @@ import NFLLogo from './NFLLogo';
 
 const QB_SHORT: Record<QBUse, string> = { play: 'Played through', mix: 'Mixed', rest: 'Rested' };
 const QB_ORDER: QBUse[] = ['play', 'mix', 'rest'];
+const TIER_ORDER = ['Elite', 'Strong', 'Middling'];
 const LUCK_MIN = -1.5;
 const LUCK_SPAN = 6.5;
 
@@ -205,6 +206,7 @@ export default function TeamCards() {
   const [finishes, setFinishes] = useState<Finish[]>([]);
   const [lefts, setLefts] = useState<number[]>([]);
   const [uses, setUses] = useState<QBUse[]>([]);
+  const [tiers, setTiers] = useState<string[]>([]);
   const [from, setFrom] = useState(y0);
   const [to, setTo] = useState(y1);
 
@@ -215,14 +217,16 @@ export default function TeamCards() {
       (!finishes.length || finishes.includes(t.finish)) &&
       (!lefts.length || lefts.includes(t.gamesLeft)) &&
       (!uses.length || uses.includes(qbUse(t))) &&
+      (!tiers.length || tiers.includes(tierOf(t))) &&
       t.year >= from &&
       t.year <= to
   );
-  const filtered = finishes.length + lefts.length + uses.length > 0 || from !== y0 || to !== y1;
+  const filtered = finishes.length + lefts.length + uses.length + tiers.length > 0 || from !== y0 || to !== y1;
   const reset = () => {
     setFinishes([]);
     setLefts([]);
     setUses([]);
+    setTiers([]);
     setFrom(y0);
     setTo(y1);
   };
@@ -263,6 +267,14 @@ export default function TeamCards() {
           <div className="grid grid-cols-3 gap-1 sm:flex sm:flex-wrap">
             {QB_ORDER.map((u) => (
               <Chip key={u} on={uses.includes(u)} onClick={() => setUses(toggle(uses, u))} label={QB_SHORT[u]} title={QB_USE_LABEL[u]} />
+            ))}
+          </div>
+        </div>
+        <div role="group" aria-label="Filter by team quality" className="col-span-2 flex flex-col gap-1.5">
+          <span className={groupLabel}>Team quality</span>
+          <div className="grid grid-cols-3 gap-1 sm:flex sm:flex-wrap">
+            {TIER_ORDER.map((q) => (
+              <Chip key={q} on={tiers.includes(q)} onClick={() => setTiers(toggle(tiers, q))} label={q} title={`${q} by DVOA and SRS`} />
             ))}
           </div>
         </div>
