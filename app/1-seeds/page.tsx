@@ -378,6 +378,10 @@ export default function RestingStartersPage() {
                 <NFLLogo abbr="BUF" size={28} />
                 What it means for the Bills
               </h3>
+              <p className="text-xs text-[#5c5c5c] sm:text-sm">
+                As of {BILLS_NOW.asOfDate}: DVOA {BILLS_NOW.dvoa} ({ordinal(BILLS_NOW.dvoaRank)}), SRS {BILLS_NOW.srs} (
+                {ordinal(BILLS_NOW.srsRank)}). {BILLS_NOW.asOf} Updated weekly during the season.
+              </p>
               <p>
                 The Bills rank{' '}
                 {BILLS_NOW.dvoaRank === BILLS_NOW.srsRank
@@ -422,7 +426,7 @@ export default function RestingStartersPage() {
               {
                 span: 'md:col-span-2',
                 h: `${BILLS_NOW.season} Bills now`,
-                p: `DVOA ${BILLS_NOW.dvoa}, ${ordinal(BILLS_NOW.dvoaRank)}, and SRS ${BILLS_NOW.srs}, ${ordinal(BILLS_NOW.srsRank)}, so a blended ${ordinal(billsRank)}: ${billsTier}. ${BILLS_NOW.asOf}`,
+                p: `DVOA ${BILLS_NOW.dvoa}, ${ordinal(BILLS_NOW.dvoaRank)}, and SRS ${BILLS_NOW.srs}, ${ordinal(BILLS_NOW.srsRank)}, so a blended ${ordinal(billsRank)}: ${billsTier}. As of ${BILLS_NOW.asOfDate}. ${BILLS_NOW.asOf}`,
               },
               {
                 span: 'md:col-span-2',

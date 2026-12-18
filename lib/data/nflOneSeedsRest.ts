@@ -49,7 +49,8 @@ export const BILLS_NOW = {
   dvoaRank: 3,
   srs: '8.6',
   srsRank: 3,
-  asOf: 'Through Week 14, before the Bears game (PFR as of Dec 18, FTN).',
+  asOfDate: 'Dec 18, 2026',
+  asOf: 'Through Week 14, before the Bears game.',
 };
 
 /** Newest first. */
