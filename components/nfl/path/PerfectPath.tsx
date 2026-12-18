@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { PerfectPathData } from '@/lib/services/nflPerfectPath';
+import { ppShareQuery } from '@/lib/utils/perfectPathShare';
 import { createPerfectPath, ppLabel, ppOneIn, ppPct, type PPGame, type PPSim, type PPTeam } from '@/lib/utils/perfectPath';
 
 const FONT = { fontFamily: 'Bebas Neue, sans-serif' };
@@ -196,6 +197,7 @@ export default function PerfectPath({
   const [br, setBr] = useState<[number, number] | null>(null);
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState('');
+  const [sharing, setSharing] = useState(false);
 
   // Restore the last team and picks on this browser, then start.
   useEffect(() => {
@@ -374,14 +376,56 @@ export default function PerfectPath({
     'https://www.lindysfive.com/perfect-path',
   ].join('\n');
 
+  const note = (msg: string) => {
+    setCopied(msg);
+    setTimeout(() => setCopied(''), 2500);
+  };
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(shareText);
-      setCopied('Copied');
+      note('Copied');
     } catch {
-      setCopied('Your browser blocked copying here');
+      note('Your browser blocked copying here');
     }
-    setTimeout(() => setCopied(''), 2500);
+  };
+
+  const shareQuery = ppShareQuery(
+    team.ab,
+    branch === 1,
+    picks.map((i) => (i >= 0 ? T[i].ab : null)),
+    pp && pp.c > 0 ? pp.p : 0,
+    !!pp && pp.c > 0 && pp.c < 20
+  );
+  const sharePath = `/perfect-path/share?${shareQuery}`;
+  const pickedNames = rounds.filter((r) => picks[r] >= 0).map((r) => T[picks[r]].name);
+  const shareLine = `My ${nm} perfect path${pickedNames.length ? `: ${pickedNames.join(', ')}` : ''}.${odds ? ` Odds of winning it all this way: ${odds}.` : ''} Build yours:`;
+  const xHref = `https://x.com/intent/post?text=${encodeURIComponent(shareLine)}&url=${encodeURIComponent(`https://www.lindysfive.com${sharePath}`)}`;
+
+  /** Sends the path as a picture through the phone's share sheet; falls back to the link, then to copying it. */
+  const share = async () => {
+    const url = `${window.location.origin}${sharePath}`;
+    setSharing(true);
+    try {
+      let file: File | null = null;
+      try {
+        const res = await fetch(`/perfect-path/card?${shareQuery}`);
+        if (res.ok) file = new File([await res.blob()], 'perfect-path.png', { type: 'image/png' });
+      } catch {
+        /* share the link without the picture */
+      }
+      if (file && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], text: `${shareLine} ${url}` });
+      } else if (navigator.share) {
+        await navigator.share({ text: shareLine, url });
+      } else {
+        await navigator.clipboard.writeText(`${shareLine} ${url}`);
+        note('Link copied. Paste it into a text or post.');
+      }
+    } catch (e) {
+      if (!(e instanceof DOMException && e.name === 'AbortError')) note("Couldn't open sharing here. Try Copy text.");
+    } finally {
+      setSharing(false);
+    }
   };
 
   const likely = (p: number) => (p < 0.01 ? 'Under 1% likely' : `About ${ppPct(p)} likely`);
@@ -772,30 +816,45 @@ export default function PerfectPath({
             );
           })}
         </div>
-        <div className="mt-3 flex items-center justify-between gap-2.5">
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           {odds && pp ? (
-            <b className="rounded-full px-3.5 pb-1 pt-1.5 text-[28px] font-normal leading-none sm:text-3xl" style={{ ...FONT, background: tc, color: tt, boxShadow: `inset 0 -3px 0 ${ta}` }}>
-              {odds}
-            </b>
+            <>
+              <b className="rounded-full px-3.5 pb-1 pt-1.5 text-[28px] font-normal leading-none sm:text-3xl" style={{ ...FONT, background: tc, color: tt, boxShadow: `inset 0 -3px 0 ${ta}` }}>
+                {odds}
+              </b>
+              <span className="text-[13px] text-[#5c5c5c]">
+                {pp.p >= 0.01 ? `${ppPct(pp.p)} chance. ` : ''}
+                {ppLabel(pp.p)}, {nm} win every game
+              </span>
+            </>
           ) : (
             <span className="text-[13px] text-[#5c5c5c]">{calc ? 'Not in our simulated seasons' : 'Working out the odds'}</span>
           )}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={copy}
-            disabled={busy}
-            className="min-h-10 flex-none rounded-full px-4 text-sm font-semibold disabled:opacity-50"
+            onClick={share}
+            disabled={busy || sharing}
+            className="min-h-10 flex-none rounded-full px-5 text-sm font-semibold disabled:opacity-50"
             style={{ background: tc, color: tt }}
           >
-            Copy my path
+            {sharing ? 'Getting it ready…' : 'Share my path'}
+          </button>
+          <a
+            href={xHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-disabled={busy}
+            className={`inline-flex min-h-10 flex-none items-center rounded-full border bg-white px-4 text-sm font-semibold text-[#1c1c1c] ${busy ? 'pointer-events-none opacity-50' : ''}`}
+            style={{ borderColor: mix(tc, 30) }}
+          >
+            Post to X
+          </a>
+          <button type="button" onClick={copy} disabled={busy} className="min-h-10 px-1 text-[13px] font-semibold text-[#5c5c5c] underline underline-offset-[3px] disabled:opacity-50">
+            Copy text
           </button>
         </div>
-        {odds && pp && (
-          <p className="mt-2 text-[13px] text-[#5c5c5c]">
-            {pp.p >= 0.01 ? `${ppPct(pp.p)} chance. ` : ''}
-            {ppLabel(pp.p)}, {nm} win every game
-          </p>
-        )}
         {top3.length > 0 && (
           <p className="mt-2 text-[13px] text-[#5c5c5c]">
             {top3.map((x) => (
