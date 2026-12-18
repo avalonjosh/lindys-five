@@ -306,7 +306,7 @@ export default function RestingStartersPage() {
             <ColumnHeader />
             <h3 className="mt-5 text-xl text-[#1c1c1c]" style={FONT}>Everyone</h3>
             <GroupRows rows={[{ label: `All ${N} teams`, teams: T }]} />
-            <h3 className="mt-6 text-xl text-[#1c1c1c]" style={FONT}>By how the starting QB was used across the games after clinching</h3>
+            <h3 className="mt-6 text-xl text-[#1c1c1c]" style={FONT}>By QB usage after clinching</h3>
             <ColumnHeader />
             <GroupRows
               rows={[
