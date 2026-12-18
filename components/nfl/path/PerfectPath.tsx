@@ -371,33 +371,12 @@ export default function PerfectPath({
   const chosen = rounds.filter((r) => picks[r] >= 0);
   const pp = calc?.pp;
   const odds = !pp ? null : pp.c === 0 ? null : pp.c < 20 ? `Rarer than 1 in ${Math.round(SIMS / 20).toLocaleString('en-US')}` : ppOneIn(pp.p);
-  const brP = br ? (branch === 1 ? br[0] : br[1]) : 0;
-  const brTxt = `${branch === 1 ? '1 seed, bye week' : 'Wild card weekend'}${brP ? ` (${ppPct(brP)})` : ''}`;
   const matchup = (r: number) => (calc && picks[r] >= 0 ? ppPct(calc.dists[r].find((x) => x.i === picks[r])?.p ?? 0) : '');
-  const top3 = (calc?.rf.list ?? []).slice(0, 3).map((x) => `Root for ${T[x.good].ab} over ${T[x.bad].ab} (Week ${games[x.g].wk})`);
-
-  const shareText = [
-    `My ${nm} perfect path (Lindy's Five):`,
-    brTxt,
-    ...rounds.map((r) => `${RN[r]}: ${picks[r] >= 0 ? `${T[picks[r]].name} (${matchup(r)} matchup)` : 'anyone'}`),
-    `Odds of the ${nm} winning it all this way: ${odds && pp ? odds + (pp.p >= 0.01 ? ` (${ppPct(pp.p)})` : '') : 'not in the sims'}`,
-    ...top3,
-    'https://www.lindysfive.com/perfect-path',
-  ].join('\n');
 
   const note = (msg: string) => {
     setCopied(msg);
     setTimeout(() => setCopied(''), 2500);
   };
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(shareText);
-      note('Copied');
-    } catch {
-      note('Your browser blocked copying here');
-    }
-  };
-
   const shareQuery = ppShareQuery(
     team.ab,
     branch === 1,
@@ -739,9 +718,6 @@ export default function PerfectPath({
               >
                 Post to X
               </a>
-              <button type="button" onClick={copy} disabled={busy} className="min-h-10 px-1 text-[13px] font-semibold text-[#5c5c5c] underline underline-offset-[3px] disabled:opacity-50">
-                Copy text
-              </button>
             </div>
             <span aria-live="polite" className="mt-1 block text-[13px] empty:hidden" style={{ color: GOOD }}>
               {copied}
