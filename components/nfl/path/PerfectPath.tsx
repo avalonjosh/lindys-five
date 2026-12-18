@@ -10,6 +10,15 @@ const GOOD_BG = '#eaf6ee';
 const SIMS = 100000;
 const STORE = 'perfectpath';
 const NO_PICKS = [-1, -1, -1, -1];
+/** A seed branch is only offered when the team has at least this chance of it. */
+const BRANCH_MIN = 0.01;
+
+/** Whether a branch (1 = 1 seed, 0 = wild card weekend) is offered. The likelier branch always stays open. */
+function branchOpen(br: [number, number], b: number) {
+  const p = b === 1 ? br[0] : br[1];
+  const other = b === 1 ? br[1] : br[0];
+  return p >= BRANCH_MIN || (p > 0 && other < BRANCH_MIN && p >= other);
+}
 type Mode = '' | 'dvoa' | 'pd' | 'like';
 
 interface State {
@@ -223,8 +232,8 @@ export default function PerfectPath({
     if (!S || !br) return;
     let b = branch;
     let p = picks;
-    if ((b === 1 && !br[0]) || (b !== 1 && !br[1])) {
-      b = br[0] ? 1 : 0;
+    if (!branchOpen(br, b)) {
+      b = branchOpen(br, 1) ? 1 : 0;
       p = NO_PICKS;
     }
     const fixed = cleanup({ S, branch: b, picks: p }, -1);
@@ -314,6 +323,11 @@ export default function PerfectPath({
   };
   const fill = (m: Mode, score: (o: Option) => number, minP: number) => {
     if (!calc) return;
+    if (mode === m) {
+      setMode('');
+      setPicks(NO_PICKS);
+      return;
+    }
     const next = NO_PICKS.slice();
     for (const r of rounds) {
       const all = dist({ S: S!, branch, picks: next }, r);
@@ -411,22 +425,27 @@ export default function PerfectPath({
         {[1, 0].map((b) => {
           const p = br ? (b === 1 ? br[0] : br[1]) : null;
           const on = branch === b;
+          const open = br ? branchOpen(br, b) : true;
           const sub =
             p == null
               ? 'Working out the odds'
               : b === 1
-                ? p
+                ? open
                   ? `${likely(p)}. Bye week, then the Divisional round at home`
-                  : "Can't get the 1 seed in our simulated seasons"
-                : p
+                  : p
+                    ? 'Under 1% chance of the 1 seed, too unlikely to build a path on'
+                    : "Can't get the 1 seed in our simulated seasons"
+                : open
                   ? `${likely(p)}. Seeds 2 to 7, four games to win it all`
-                  : 'Locked into the 1 seed or out in our simulated seasons';
+                  : p
+                    ? 'Under 1% chance of playing wild card weekend, too unlikely to build a path on'
+                    : 'Locked into the 1 seed or out in our simulated seasons';
           return (
             <button
               key={b}
               type="button"
               aria-pressed={on}
-              disabled={p === 0}
+              disabled={!open}
               onClick={() => chooseBranch(b)}
               className="min-h-24 rounded-2xl border-2 px-3 py-3 text-left disabled:cursor-not-allowed disabled:opacity-45 sm:px-4"
               style={{ borderColor: on ? GOOD : '#e4e4e2', background: on ? GOOD_BG : '#ffffff' }}
