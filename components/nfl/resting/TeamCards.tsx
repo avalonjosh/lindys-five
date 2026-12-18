@@ -312,7 +312,7 @@ export default function TeamCards() {
             </select>
           </div>
         </div>
-        <div className="flex basis-full items-center gap-3 self-end pb-1.5 text-sm text-[#5c5c5c] sm:pb-0">
+        <div className="flex basis-full flex-col items-start gap-0.5 self-end whitespace-nowrap text-sm text-[#5c5c5c] sm:flex-row sm:items-center sm:gap-3">
           <span aria-live="polite">
             {shown.length ? '' : 'No teams match. '}Showing {shown.length} of {ONE_SEED_TEAMS.length}
           </span>
