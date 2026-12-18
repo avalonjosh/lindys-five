@@ -287,6 +287,7 @@ export default function RestingStartersPage() {
               <a href="#every-team" className={pill}>Every team</a>
               <a href="#strength-luck" className={pill}>Team quality vs luck</a>
               <a href="#sources" className={pill}>Sources</a>
+              <Link href="/perfect-path" className={`${pill}`}>Perfect Path</Link>
               <Link href="/nfl/playoff-odds" className={`${pill}`}>NFL Playoff Odds</Link>
               <Link href="/pick-the-bills" className={`${pill}`}>Pick the Bills</Link>
             </div>
