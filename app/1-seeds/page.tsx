@@ -46,7 +46,7 @@ const names = (a: OneSeedTeam[]) => {
 
 const FONT = { fontFamily: 'Bebas Neue, sans-serif' };
 const COLUMNS: { key: Finish | 'reached'; label: string; short: string }[] = [
-  { key: 'lost-first', label: 'Lost first playoff game', short: 'Lost div' },
+  { key: 'lost-first', label: 'Lost division game', short: 'Lost div' },
   { key: 'lost-conf', label: 'Lost conference title game', short: 'Lost conf' },
   { key: 'lost-sb', label: 'Lost Super Bowl', short: 'Lost SB' },
   { key: 'won-sb', label: 'Won Super Bowl', short: 'Won SB' },
@@ -149,7 +149,7 @@ function OutcomeKey({ round = false, star = false }: { round?: boolean; star?: b
           />
           <span className="sm:hidden">{FINISH_STYLE[f].label}</span>
           <span className="hidden sm:inline">
-            {f === 'lost-conf' ? 'Lost conference title game' : f === 'lost-first' ? 'Lost first playoff game' : FINISH_STYLE[f].label}
+            {f === 'lost-conf' ? 'Lost conference title game' : f === 'lost-first' ? 'Lost division game' : FINISH_STYLE[f].label}
           </span>
           {star && f === 'won-sb' && <ChampStar className="ml-1 inline-block h-4 w-4 align-[-3px]" />}
         </span>
