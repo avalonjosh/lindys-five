@@ -511,7 +511,7 @@ export default function PerfectPath({
         </button>
       </div>
 
-      <section className="grid grid-cols-1 gap-3 lg:grid-cols-4">
+      <section className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
         {[0, 1, 2, 3].map((r) => {
           const head = (
             <h2 className="text-[28px] leading-none text-[#1c1c1c]" style={FONT}>
@@ -523,7 +523,7 @@ export default function PerfectPath({
               <div key={r} className={card}>
                 {head}
                 <p className="mb-3 mt-1 text-[13px] text-[#5c5c5c]">Seeds 2 through 7 play</p>
-                <div className="flex min-h-24 items-center justify-center rounded-xl border-2 border-dashed lg:min-h-[180px] border-[#e4e4e2] p-3 text-center text-sm text-[#5c5c5c]">
+                <div className="flex min-h-24 items-center justify-center rounded-xl border-2 border-dashed md:min-h-[180px] border-[#e4e4e2] p-3 text-center text-sm text-[#5c5c5c]">
                   <div>
                     <b className="block text-[40px] font-normal leading-none" style={{ ...FONT, color: GOOD }}>
                       Bye
@@ -556,7 +556,7 @@ export default function PerfectPath({
             <div key={r} className={card}>
               {head}
               <p className="mb-3 mt-1 text-[13px] text-[#5c5c5c]">{r === 3 ? `${oconf} champion` : 'Opponent'} · chance and seed in your path</p>
-              <div className="grid grid-cols-3 content-start gap-2 lg:min-h-[180px]">
+              <div className="grid grid-cols-3 content-start gap-2 md:min-h-[180px]">
                 {show.length ? (
                   show.map((x) => {
                     const on = picks[r] === x.i;
@@ -567,7 +567,7 @@ export default function PerfectPath({
                         aria-pressed={on}
                         aria-label={`${T[x.i].name}, ${x.sd}, ${ppPct(x.p)}`}
                         onClick={() => pick(r, x.i)}
-                        className="relative min-h-[108px] rounded-xl border-2 px-1 pb-1.5 pt-2 text-center"
+                        className="relative min-h-[108px] rounded-xl border-2 px-0.5 pb-1.5 pt-2 text-center"
                         style={{ borderColor: on ? GOOD : '#e4e4e2', background: on ? GOOD_BG : '#f5f5f4' }}
                       >
                         {on && (
@@ -578,7 +578,7 @@ export default function PerfectPath({
                         <span className="flex justify-center">
                           <Logo t={T[x.i]} size={40} />
                         </span>
-                        <span className="mt-1 block truncate text-xs text-[#1c1c1c]">{T[x.i].name}</span>
+                        <span className="mt-1 block truncate text-[11px] tracking-tight text-[#1c1c1c] sm:text-xs sm:tracking-normal xl:text-[11px] xl:tracking-tighter">{T[x.i].name}</span>
                         <span className="block text-[11px] text-[#5c5c5c]">{x.sd}</span>
                         <span className="block text-[13px] font-bold text-[#1c1c1c]">{ppPct(x.p)}</span>
                       </button>
@@ -608,7 +608,7 @@ export default function PerfectPath({
         })}
       </section>
 
-      <section className="mt-3 grid grid-cols-1 gap-3 lg:mt-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <section className="mt-3 grid grid-cols-1 gap-3 lg:mt-4">
         <div className={`${card} px-4 py-6 text-center`}>
           <h3 className="mb-2 text-2xl leading-none text-[#1c1c1c]" style={FONT}>
             Your path
@@ -645,11 +645,12 @@ export default function PerfectPath({
           <h3 className="mb-2 text-2xl leading-none text-[#1c1c1c]" style={FONT}>
             What has to happen
           </h3>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4">
             <div>
               <b className="text-sm">Regular season games to root for</b>
               {calc?.rf.all.length ? (
-                byWeek(calc.rf.all, games).map((w) => (
+                <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2 lg:grid-cols-4">
+                {byWeek(calc.rf.all, games).map((w) => (
                   <div key={w.wk} className="mt-2">
                     <h4 className="rounded-md bg-[#f0f0ee] px-2 py-1 text-xs font-bold uppercase tracking-wide text-[#5c5c5c]">Week {w.wk}</h4>
                     {w.list.length ? (
@@ -679,7 +680,8 @@ export default function PerfectPath({
                       <p className="px-2 py-1.5 text-xs text-[#5c5c5c]">No game this week moves this path much.</p>
                     )}
                   </div>
-                ))
+                ))}
+                </div>
               ) : (
                 <p className="border-t border-[#e4e4e2] py-2 text-sm text-[#5c5c5c]">
                   {!calc
@@ -694,7 +696,7 @@ export default function PerfectPath({
             </div>
             <div>
               <b className="text-sm">Playoff results needed</b>
-              <ul>
+              <ul className="grid grid-cols-1 gap-x-4 sm:grid-cols-2 lg:grid-cols-4">
                 {calc?.po.length ? (
                   calc.po.map((x) => {
                     const pct = Math.round(x.avg * 100);
