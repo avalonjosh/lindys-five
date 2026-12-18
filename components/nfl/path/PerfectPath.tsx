@@ -661,119 +661,95 @@ export default function PerfectPath({
         })}
       </section>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 lg:mt-4 lg:grid-cols-2">
-        <div className={`${card} px-4 py-6 text-center`}>
-          <h3 className="mb-2 text-2xl leading-none text-[#1c1c1c]" style={FONT}>
-            Your path
-          </h3>
-          <div className="flex min-h-[34px] flex-wrap justify-center gap-1.5">
-            {rounds.map((r) =>
-              picks[r] >= 0 ? (
-                <span key={r} className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e4e2] bg-[#f5f5f4] py-1 pl-1.5 pr-2.5 text-[13px]">
-                  <Logo t={T[picks[r]]} size={20} />
-                  {short(r)}
-                </span>
-              ) : (
-                <span key={r} className="inline-flex items-center rounded-full border border-[#e4e4e2] bg-[#f5f5f4] px-2.5 py-1 text-[13px] text-[#5c5c5c]">
-                  {short(r)}: any
-                </span>
-              )
+      <div className="mt-3 grid grid-cols-1 gap-3 lg:mt-4">
+        <section
+          className="rounded-2xl border px-4 py-5 text-center sm:px-6 lg:grid lg:grid-cols-2 lg:items-center lg:gap-8 lg:px-8 lg:py-6"
+          style={{ background: `linear-gradient(135deg, ${mix(tc, 11)}, ${mix(ta, 9)})`, borderColor: mix(tc, 22) }}
+        >
+          <div>
+            <div className="flex items-center justify-center gap-3">
+              <span
+                className="flex h-[52px] w-[52px] flex-none items-center justify-center rounded-full bg-white"
+                style={{ boxShadow: `0 0 0 3px #fff, 0 0 0 5px ${ta}` }}
+              >
+                <Logo t={team} size={38} />
+              </span>
+              <h3 className="min-w-0 text-left text-[26px] leading-none text-[#1c1c1c] sm:text-3xl" style={FONT}>
+                My {nm} perfect path
+              </h3>
+            </div>
+            <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+              {rounds.map((r) => {
+                const o = picks[r] >= 0 ? T[picks[r]] : null;
+                return (
+                  <span key={r} className="inline-flex items-center gap-1.5 rounded-full border bg-white py-0.5 pl-1 pr-2.5 text-[13px]" style={{ borderColor: mix(tc, 18) }}>
+                    {o ? (
+                      <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-white" style={{ boxShadow: `inset 0 0 0 2px ${o.primary}` }}>
+                        <Logo t={o} size={16} />
+                      </span>
+                    ) : (
+                      <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-[#f0f0ee] text-[11px] font-bold text-[#5c5c5c]">?</span>
+                    )}
+                    {short(r)} · {o ? matchup(r) : 'any'}
+                  </span>
+                );
+              })}
+            </div>
+            {pp && calc && (
+              <p className="mx-auto mt-3 hidden max-w-sm text-[13px] text-[#5c5c5c] lg:block">
+                Chance the {nm} win the Super Bowl with {chosen.length ? 'these opponents' : 'any opponents'}, on this seed branch ({ppPct(pp.p)}). Any
+                path, any seed: {ppPct(calc.all)}.
+              </p>
             )}
           </div>
-          <div className="mb-1.5 mt-3 text-[54px] leading-[0.95] sm:text-[72px]" style={{ ...FONT, color: GOOD }}>
-            {!pp ? '–' : odds ?? 'Not in our sims'}
-          </div>
-          <span className="inline-block rounded-full px-3 py-1 text-[13px] font-bold" style={{ background: GOOD_BG, color: GOOD }}>
-            {!pp ? 'Working out the odds' : pp.c === 0 ? 'Try other picks' : chosen.length ? ppLabel(pp.p) : 'Any path'}
-          </span>
-          {pp && calc && (
-            <p className="mx-auto mt-3 max-w-sm text-[13px] text-[#5c5c5c]">
-              Chance the {nm} win the Super Bowl with {chosen.length ? 'these opponents' : 'any opponents'}, on this seed branch ({ppPct(pp.p)}). Any path,
-              any seed: {ppPct(calc.all)}.
+          <div className="mt-4 lg:mt-0">
+            <b
+              className="inline-block whitespace-nowrap rounded-full px-6 pb-1.5 pt-2.5 text-[44px] font-normal leading-none sm:text-[56px]"
+              style={{ ...FONT, background: tc, color: tt, boxShadow: `inset 0 -4px 0 ${ta}` }}
+            >
+              {!pp ? '–' : odds ?? 'Not in our sims'}
+            </b>
+            <p className="mt-2 text-sm font-bold text-[#1c1c1c]">
+              {!pp ? 'Working out the odds' : pp.c === 0 ? 'Try other picks' : chosen.length ? ppLabel(pp.p) : 'Any path'}
+              {pp && pp.c > 0 && pp.p >= 0.01 ? ` · ${ppPct(pp.p)} chance` : ''}
             </p>
-          )}
-        </div>
-
-      <section
-        className="mx-auto flex w-full max-w-2xl flex-col rounded-2xl border p-3 sm:p-4 lg:max-w-none lg:p-5"
-        style={{ background: `linear-gradient(135deg, ${mix(tc, 11)}, ${mix(ta, 9)})`, borderColor: mix(tc, 22) }}
-      >
-        <div className="flex items-center gap-3">
-          <span
-            className="flex h-[52px] w-[52px] flex-none items-center justify-center rounded-full bg-white"
-            style={{ boxShadow: `0 0 0 3px #fff, 0 0 0 5px ${ta}` }}
-          >
-            <Logo t={team} size={38} />
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="text-[26px] leading-none text-[#1c1c1c]" style={FONT}>
-              My {nm} perfect path
+            {pp && calc && (
+              <p className="mx-auto mt-2 max-w-sm text-[13px] text-[#5c5c5c] lg:hidden">
+                Chance the {nm} win the Super Bowl with {chosen.length ? 'these opponents' : 'any opponents'}, on this seed branch ({ppPct(pp.p)}). Any
+                path, any seed: {ppPct(calc.all)}.
+              </p>
+            )}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={share}
+                disabled={busy || sharing}
+                className="min-h-10 flex-none rounded-full px-5 text-sm font-semibold disabled:opacity-50"
+                style={{ background: tc, color: tt }}
+              >
+                {sharing ? 'Getting it ready…' : 'Share my path'}
+              </button>
+              <a
+                href={xHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={busy}
+                className={`inline-flex min-h-10 flex-none items-center rounded-full border bg-white px-4 text-sm font-semibold text-[#1c1c1c] ${busy ? 'pointer-events-none opacity-50' : ''}`}
+                style={{ borderColor: mix(tc, 30) }}
+              >
+                Post to X
+              </a>
+              <button type="button" onClick={copy} disabled={busy} className="min-h-10 px-1 text-[13px] font-semibold text-[#5c5c5c] underline underline-offset-[3px] disabled:opacity-50">
+                Copy text
+              </button>
+            </div>
+            <span aria-live="polite" className="mt-1 block text-[13px] empty:hidden" style={{ color: GOOD }}>
+              {copied}
             </span>
-            <span className="mt-0.5 text-xs text-[#5c5c5c]">Lindy&apos;s Five · Perfect Path</span>
-          </span>
-        </div>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {rounds.map((r) => {
-            const o = picks[r] >= 0 ? T[picks[r]] : null;
-            return (
-              <span key={r} className="inline-flex items-center gap-1.5 rounded-full border bg-white py-0.5 pl-1 pr-2.5 text-[13px]" style={{ borderColor: mix(tc, 18) }}>
-                {o ? (
-                  <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-white" style={{ boxShadow: `inset 0 0 0 2px ${o.primary}` }}>
-                    <Logo t={o} size={16} />
-                  </span>
-                ) : (
-                  <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-[#f0f0ee] text-[11px] font-bold text-[#5c5c5c]">?</span>
-                )}
-                {short(r)} · {o ? matchup(r) : 'any'}
-              </span>
-            );
-          })}
-        </div>
-        <div className="mt-3 flex items-center gap-3 lg:mt-auto lg:pt-4">
-          {odds && pp ? (
-            <>
-              <b className="flex-none whitespace-nowrap rounded-full px-3.5 pb-1 pt-1.5 text-[28px] font-normal leading-none sm:text-3xl" style={{ ...FONT, background: tc, color: tt, boxShadow: `inset 0 -3px 0 ${ta}` }}>
-                {odds}
-              </b>
-              <span className="min-w-0 text-[13px] leading-snug text-[#5c5c5c]">
-                {pp.p >= 0.01 ? `${ppPct(pp.p)} chance. ` : ''}
-                {ppLabel(pp.p)}, {nm} win every game
-              </span>
-            </>
-          ) : (
-            <span className="text-[13px] text-[#5c5c5c]">{calc ? 'Not in our simulated seasons' : 'Working out the odds'}</span>
-          )}
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={share}
-            disabled={busy || sharing}
-            className="min-h-10 flex-none rounded-full px-5 text-sm font-semibold disabled:opacity-50"
-            style={{ background: tc, color: tt }}
-          >
-            {sharing ? 'Getting it ready…' : 'Share my path'}
-          </button>
-          <a
-            href={xHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-disabled={busy}
-            className={`inline-flex min-h-10 flex-none items-center rounded-full border bg-white px-4 text-sm font-semibold text-[#1c1c1c] ${busy ? 'pointer-events-none opacity-50' : ''}`}
-            style={{ borderColor: mix(tc, 30) }}
-          >
-            Post to X
-          </a>
-          <button type="button" onClick={copy} disabled={busy} className="min-h-10 px-1 text-[13px] font-semibold text-[#5c5c5c] underline underline-offset-[3px] disabled:opacity-50">
-            Copy text
-          </button>
-        </div>
-        <span aria-live="polite" className="mt-1 block text-[13px] empty:hidden" style={{ color: GOOD }}>
-          {copied}
-        </span>
-      </section>
+          </div>
+        </section>
 
-        <div className={`${card} lg:col-span-2`}>
+        <div className={card}>
           <h3 className="mb-2 text-2xl leading-none text-[#1c1c1c]" style={FONT}>
             What has to happen
           </h3>
