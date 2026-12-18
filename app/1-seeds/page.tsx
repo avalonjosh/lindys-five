@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: URL },
   openGraph: { title, description, type: 'article', url: URL, siteName: "Lindy's Five" },
-  twitter: { card: 'summary', title, description },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 const pct = (c: number, n: number) => (n ? Math.round((c / n) * 100) : 0);
