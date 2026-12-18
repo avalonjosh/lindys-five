@@ -661,7 +661,7 @@ export default function PerfectPath({
         })}
       </section>
 
-      <section className="mt-3 grid grid-cols-1 gap-3 lg:mt-4">
+      <div className="mt-3 grid grid-cols-1 gap-3 lg:mt-4 lg:grid-cols-2">
         <div className={`${card} px-4 py-6 text-center`}>
           <h3 className="mb-2 text-2xl leading-none text-[#1c1c1c]" style={FONT}>
             Your path
@@ -694,7 +694,7 @@ export default function PerfectPath({
           )}
         </div>
 
-        <div className={card}>
+        <div className={`${card} lg:order-3 lg:col-span-2`}>
           <h3 className="mb-2 text-2xl leading-none text-[#1c1c1c]" style={FONT}>
             What has to happen
           </h3>
@@ -785,10 +785,9 @@ export default function PerfectPath({
             </div>
           </div>
         </div>
-      </section>
 
       <section
-        className="mx-auto mt-4 max-w-2xl rounded-2xl border p-3 sm:p-4"
+        className="mx-auto mt-1 flex w-full max-w-2xl flex-col rounded-2xl border p-3 sm:p-4 lg:order-2 lg:mt-0 lg:max-w-none lg:p-5"
         style={{ background: `linear-gradient(135deg, ${mix(tc, 11)}, ${mix(ta, 9)})`, borderColor: mix(tc, 22) }}
       >
         <div className="flex items-center gap-3">
@@ -825,7 +824,7 @@ export default function PerfectPath({
             );
           })}
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 lg:mt-auto lg:pt-4">
           {odds && pp ? (
             <>
               <b className="rounded-full px-3.5 pb-1 pt-1.5 text-[28px] font-normal leading-none sm:text-3xl" style={{ ...FONT, background: tc, color: tt, boxShadow: `inset 0 -3px 0 ${ta}` }}>
@@ -865,7 +864,7 @@ export default function PerfectPath({
           </button>
         </div>
         {top3.length > 0 && (
-          <p className="mt-2 text-[13px] text-[#5c5c5c]">
+          <p className="mt-2 text-[13px] text-[#5c5c5c] lg:hidden">
             {top3.map((x) => (
               <span key={x} className="block">
                 {x}
@@ -873,10 +872,11 @@ export default function PerfectPath({
             ))}
           </p>
         )}
-        <span aria-live="polite" className="mt-1 block min-h-[18px] text-[13px]" style={{ color: GOOD }}>
+        <span aria-live="polite" className="mt-1 block min-h-[18px] text-[13px] lg:min-h-0" style={{ color: GOOD }}>
           {copied}
         </span>
       </section>
+      </div>
     </>
   );
 }
