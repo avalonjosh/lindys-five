@@ -44,7 +44,7 @@ function Chip({
       aria-pressed={on}
       title={title}
       onClick={onClick}
-      className="-ml-px inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap border px-2 py-1 text-xs first:ml-0 first:rounded-l-md last:rounded-r-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+      className="-ml-px inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap border px-2 py-1 text-xs first:ml-0 first:rounded-l-md last:rounded-r-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1c1c]"
       style={{
         background: on ? tint : '#ffffff',
         borderColor: on ? color : '#d6d6d3',
@@ -61,8 +61,8 @@ function Chip({
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[6.2em_minmax(0,1fr)] gap-2 border-t border-gray-200 py-1.5 text-sm sm:text-[15px]">
-      <span className="pt-0.5 text-xs font-semibold text-gray-500">{label}</span>
+    <div className="grid grid-cols-[6.2em_minmax(0,1fr)] gap-2 border-t border-[#e4e4e2] py-1.5 text-sm sm:text-[15px]">
+      <span className="pt-0.5 text-xs font-semibold text-[#5c5c5c]">{label}</span>
       <div className="min-w-0">{children}</div>
     </div>
   );
@@ -92,11 +92,11 @@ function TeamCard({ t }: { t: OneSeedTeam }) {
         </span>
       )}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-2xl leading-none text-gray-900" style={{ fontFamily: 'Bebas Neue, sans-serif' }}>
+        <h3 className="flex items-center gap-2 text-2xl leading-none text-[#1c1c1c]" style={{ fontFamily: 'Bebas Neue, sans-serif' }}>
           <NFLLogo abbr={t.abbr} year={t.year} size={32} />
           <span>
             {t.year} {t.name}
-            <small className="ml-2 font-sans text-sm font-semibold text-gray-500">{t.record}</small>
+            <small className="ml-2 font-sans text-sm font-semibold text-[#5c5c5c]">{t.record}</small>
           </span>
         </h3>
         <span className="whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ background: fs.bg, color: fs.text, boxShadow: champ ? `inset 0 0 0 2px ${fs.border}` : undefined }}>
@@ -105,14 +105,14 @@ function TeamCard({ t }: { t: OneSeedTeam }) {
       </div>
 
       <div className="my-2.5 flex flex-wrap gap-1.5 text-xs">
-        <span className="rounded-md border border-gray-200 bg-white px-2 py-0.5">
+        <span className="rounded-md border border-[#e4e4e2] bg-white px-2 py-0.5">
           <b>{t.gamesLeft}</b> game{t.gamesLeft > 1 ? 's' : ''} left when clinched
         </span>
-        <span className="rounded-md border border-gray-800 bg-white px-2 py-0.5 text-gray-800">
+        <span className="rounded-md border border-[#22252a] bg-white px-2 py-0.5 text-[#22252a]">
           {QB_USE_LABEL[use]} ({qbUseDetail(t)})
         </span>
         <span
-          className="rounded-md border border-gray-200 bg-white px-2 py-0.5"
+          className="rounded-md border border-[#e4e4e2] bg-white px-2 py-0.5"
           title={`From the last game the starting QB played most of (${t.daysOff.from}) to the first playoff game (${t.daysOff.to})`}
         >
           <b>{t.daysOff.days}</b> days off, {t.daysOff.from} to {t.daysOff.to}
@@ -164,7 +164,7 @@ function TeamCard({ t }: { t: OneSeedTeam }) {
         <div>
           <b>{tierOf(t)}:</b> {dv ? `DVOA ${dv}, SRS ${ordinal(t.srsRank)}` : `${ordinal(t.srsRank)} in the league by SRS`}
         </div>
-        <div className="mt-1 h-2 overflow-hidden rounded bg-gray-200">
+        <div className="mt-1 h-2 overflow-hidden rounded bg-[#ebebea]">
           <div className="h-full rounded" style={{ width: `${qualityWidth}%`, background: '#1a7f3c' }} />
         </div>
       </Row>
@@ -174,7 +174,7 @@ function TeamCard({ t }: { t: OneSeedTeam }) {
           <b>{luckLabel(t.luck)}:</b> {t.luckIsEstimate ? 'about ' : ''}
           {Math.abs(t.luck).toFixed(1)} {t.luck >= 0 ? 'more' : 'fewer'} wins than expected; {t.closeGames} in close games
         </div>
-        <div className="relative mt-1 h-2 rounded bg-gray-200">
+        <div className="relative mt-1 h-2 rounded bg-[#ebebea]">
           <div
             className="absolute inset-y-0 rounded"
             style={{
@@ -183,7 +183,7 @@ function TeamCard({ t }: { t: OneSeedTeam }) {
               background: t.luck >= 0 ? '#6b7280' : '#c9ccd1',
             }}
           />
-          <div className="absolute -inset-y-0.5 w-0.5 bg-gray-900/50" style={{ left: `${zero}%` }} />
+          <div className="absolute -inset-y-0.5 w-0.5 bg-[#1c1c1c]/50" style={{ left: `${zero}%` }} />
         </div>
       </Row>
     </article>
@@ -221,8 +221,8 @@ export default function TeamCards() {
     setTo(y1);
   };
 
-  const selectClass = 'h-8 rounded-md border border-gray-300 bg-white px-2 text-xs text-gray-900';
-  const groupLabel = 'text-xs font-semibold text-gray-500';
+  const selectClass = 'h-8 rounded-md border border-[#c9ccd1] bg-white px-2 text-xs text-[#1c1c1c]';
+  const groupLabel = 'text-xs font-semibold text-[#5c5c5c]';
 
   return (
     <>
@@ -262,7 +262,7 @@ export default function TeamCards() {
         </div>
         <div role="group" aria-label="Filter by season" className="flex flex-col gap-1.5">
           <span className={groupLabel}>Seasons</span>
-          <div className="flex items-center gap-1.5 text-xs text-gray-500">
+          <div className="flex items-center gap-1.5 text-xs text-[#5c5c5c]">
             <select
               aria-label="From season"
               className={selectClass}
@@ -294,7 +294,7 @@ export default function TeamCards() {
             </select>
           </div>
         </div>
-        <div className="flex basis-full items-center gap-3 text-sm text-gray-500">
+        <div className="flex basis-full items-center gap-3 text-sm text-[#5c5c5c]">
           <span aria-live="polite">
             {shown.length ? '' : 'No teams match. '}Showing {shown.length} of {ONE_SEED_TEAMS.length}
           </span>

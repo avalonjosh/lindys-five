@@ -60,7 +60,7 @@ interface GroupRow {
 
 function Section({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="mb-6 scroll-mt-4 rounded-2xl border-2 border-gray-200 bg-white p-3 shadow-sm sm:p-6">
+    <section id={id} className="scroll-mt-4 border-b border-[#e4e4e2] py-8 last:border-b-0 md:py-12">
       {children}
     </section>
   );
@@ -68,7 +68,7 @@ function Section({ id, children }: { id: string; children: React.ReactNode }) {
 
 function H2({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-3xl text-gray-900 md:text-4xl" style={FONT}>
+    <h2 className="text-3xl text-[#22252a] md:text-4xl" style={FONT}>
       {children}
     </h2>
   );
@@ -76,7 +76,7 @@ function H2({ children }: { children: React.ReactNode }) {
 
 function ColumnHeader() {
   return (
-    <div className="hidden grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] items-end gap-2.5 border-b border-gray-200 px-2.5 py-2 text-xs font-semibold leading-tight text-gray-500 sm:grid">
+    <div className="hidden grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] items-end gap-2.5 border-b border-[#e4e4e2] px-2.5 py-2 text-xs font-semibold leading-tight text-[#5c5c5c] sm:grid">
       <div>Group</div>
       {COLUMNS.map((c) => (
         <div key={c.key} style={c.key === 'reached' ? { color: '#1a7f3c' } : undefined}>
@@ -96,11 +96,11 @@ function GroupRows({ rows }: { rows: GroupRow[] }) {
         return (
           <div
             key={r.label}
-            className={`grid grid-cols-5 items-end gap-1.5 border-b border-gray-200 px-2.5 py-2.5 sm:grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] sm:gap-2.5 ${i % 2 ? '' : 'bg-gray-50'}`}
+            className={`grid grid-cols-5 items-end gap-1.5 border-b border-[#e4e4e2] px-2.5 py-2.5 sm:grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] sm:gap-2.5 ${i % 2 ? '' : 'bg-[#f5f5f4]'}`}
           >
             <div className="col-span-5 sm:col-span-1">
-              <b className="block font-semibold leading-tight text-gray-900">{r.label}</b>
-              <span className="text-xs text-gray-500">
+              <b className="block font-semibold leading-tight text-[#1c1c1c]">{r.label}</b>
+              <span className="text-xs text-[#5c5c5c]">
                 {n} teams{r.sub ? `. ${r.sub}` : ''}
               </span>
             </div>
@@ -108,14 +108,14 @@ function GroupRows({ rows }: { rows: GroupRow[] }) {
               const v = col.key === 'reached' ? c['won-sb'] + c['lost-sb'] : c[col.key];
               return (
                 <div key={col.key}>
-                  <span className="block min-h-[2.3em] text-[11px] leading-tight text-gray-500 sm:hidden">{col.short}</span>
+                  <span className="block min-h-[2.3em] text-[11px] leading-tight text-[#5c5c5c] sm:hidden">{col.short}</span>
                   <b className="block text-xl leading-none sm:text-2xl" style={{ ...FONT, color: col.key === 'reached' ? '#1a7f3c' : undefined }}>
                     {pct(v, n)}%
                   </b>
-                  <span className="block text-xs text-gray-500">
+                  <span className="block text-xs text-[#5c5c5c]">
                     {v} of {n}
                   </span>
-                  <span className="mt-1.5 block h-1.5 overflow-hidden rounded bg-gray-200">
+                  <span className="mt-1.5 block h-1.5 overflow-hidden rounded bg-[#ebebea]">
                     <span className="block h-full" style={{ width: `${pct(v, n)}%`, background: '#1a7f3c' }} />
                   </span>
                 </div>
@@ -130,7 +130,7 @@ function GroupRows({ rows }: { rows: GroupRow[] }) {
 
 function OutcomeKey({ round = false }: { round?: boolean }) {
   return (
-    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-gray-600">
+    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-[#5c5c5c]">
       {FINISH_ORDER.map((f) => (
         <span key={f} className={f === 'won-sb' ? 'font-bold' : undefined}>
           <i
@@ -201,24 +201,24 @@ export default function RestingStartersPage() {
     { big: `${pct(all['lost-first'], N)}%`, text: `lost their first playoff game (${all['lost-first']} of ${N})` },
   ];
 
-  const pill = 'rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100';
+  const pill = 'rounded-full border border-[#c9ccd1] bg-white px-4 py-2 text-sm font-semibold text-[#1c1c1c] hover:bg-[#ebebea]';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <div className="min-h-screen bg-white text-[#1c1c1c]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="border-b border-gray-200" style={{ background: '#f5f5f4' }}>
+      <header className="border-b border-[#e4e4e2]" style={{ background: '#f5f5f4' }}>
         <div className="mx-auto max-w-5xl px-4 py-6 md:py-10">
           <div className="mb-4 text-center md:mb-6">
             <Link href="/" className="inline-block">
-              <p className="text-xl font-bold text-gray-500 transition-colors hover:text-gray-900 md:text-2xl" style={FONT}>
+              <p className="text-xl font-bold text-[#5c5c5c] transition-colors hover:text-[#1c1c1c] md:text-2xl" style={FONT}>
                 Lindy&apos;s Five
               </p>
             </Link>
           </div>
-          <h1 className="text-4xl leading-none text-gray-900 md:text-6xl" style={FONT}>
+          <h1 className="text-4xl leading-none text-[#1c1c1c] md:text-6xl" style={FONT}>
             Does resting starters pay off in the playoffs?
           </h1>
-          <p className="mt-3 max-w-3xl text-base text-gray-600 md:text-lg">
+          <p className="mt-3 max-w-3xl text-base text-[#5c5c5c] md:text-lg">
             Here&apos;s how all {N} NFL 1 seeds since {FIRST_SEASON} that clinched with a game or more to spare handled their last
             regular-season games, and how far each one went in the playoffs.
           </p>
@@ -226,10 +226,10 @@ export default function RestingStartersPage() {
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {figs.map((f) => (
                 <div key={f.text}>
-                  <b className="block text-5xl leading-none md:text-6xl" style={{ ...FONT, color: f.green ? '#1a7f3c' : '#111827' }}>
+                  <b className="block text-5xl leading-none md:text-6xl" style={{ ...FONT, color: f.green ? '#1a7f3c' : '#1c1c1c' }}>
                     {f.big}
                   </b>
-                  <span className="mt-1 block text-sm text-gray-600">{f.text}</span>
+                  <span className="mt-1 block text-sm text-[#5c5c5c]">{f.text}</span>
                 </div>
               ))}
             </div>
@@ -271,26 +271,26 @@ export default function RestingStartersPage() {
               <a href="#every-team" className={pill}>Every team</a>
               <a href="#strength-luck" className={pill}>Team quality vs luck</a>
               <a href="#sources" className={pill}>Sources</a>
-              <Link href="/nfl/playoff-odds" className={`${pill} text-sabres-blue`}>NFL Playoff Odds</Link>
-              <Link href="/pick-the-bills" className={`${pill} text-sabres-blue`}>Pick the Bills</Link>
+              <Link href="/nfl/playoff-odds" className={`${pill}`}>NFL Playoff Odds</Link>
+              <Link href="/pick-the-bills" className={`${pill}`}>Pick the Bills</Link>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-2 pb-10 pt-6 sm:px-4">
+      <main className="mx-auto max-w-5xl px-4">
         <Section id="bottom-line">
           <H2>The bottom line, by scenario</H2>
-          <p className="mt-1 text-sm text-gray-600 sm:text-base">
+          <p className="mt-1 text-sm text-[#5c5c5c] sm:text-base">
             Each row shows how teams in that group finished. The percentages in a row add up to 100%. The last column, reached the
             Super Bowl, is the lost-Super-Bowl and won-Super-Bowl columns added together.
           </p>
 
-          <div className="mt-3 border-t-2 border-gray-900">
+          <div className="mt-3 border-t-2 border-[#1c1c1c]">
             <ColumnHeader />
-            <h3 className="mt-5 text-xl text-gray-900" style={FONT}>Everyone</h3>
+            <h3 className="mt-5 text-xl text-[#1c1c1c]" style={FONT}>Everyone</h3>
             <GroupRows rows={[{ label: `All ${N} teams`, teams: T }]} />
-            <h3 className="mt-6 text-xl text-gray-900" style={FONT}>By how the starting QB was used across the games after clinching</h3>
+            <h3 className="mt-6 text-xl text-[#1c1c1c]" style={FONT}>By how the starting QB was used across the games after clinching</h3>
             <ColumnHeader />
             <GroupRows
               rows={[
@@ -299,12 +299,12 @@ export default function RestingStartersPage() {
                 { label: 'QB rested throughout', sub: 'Half or less, or sat, in every game', teams: byUse.rest },
               ]}
             />
-            <h3 className="mt-6 text-xl text-gray-900" style={FONT}>By games left when the 1 seed was locked</h3>
+            <h3 className="mt-6 text-xl text-[#1c1c1c]" style={FONT}>By games left when the 1 seed was locked</h3>
             <ColumnHeader />
             <GroupRows rows={byLeft.map((g) => ({ label: `${g.n} game${g.n > 1 ? 's' : ''} left`, teams: g.teams }))} />
           </div>
 
-          <div className="mt-5 max-w-3xl rounded-lg border px-4 py-3 text-sm text-gray-800 sm:text-base" style={{ borderColor: '#0b8239', background: '#f2faf4' }}>
+          <div className="mt-5 max-w-3xl rounded-lg border px-4 py-3 text-sm text-[#22252a] sm:text-base" style={{ borderColor: '#0b8239', background: '#f2faf4' }}>
             <b>Small samples.</b> Most of these groups hold {minSize} to {maxSize} teams, so one team moves a percentage by{' '}
             {Math.round(100 / maxSize)} to {Math.round(100 / minSize)} points. Treat them as what happened, not as odds. Rest
             didn&apos;t stop teams from reaching the Super Bowl, but titles lean the other way: teams whose QB played through every
@@ -314,8 +314,8 @@ export default function RestingStartersPage() {
 
           <div className="mt-6 grid grid-cols-1 gap-7 md:grid-cols-2">
             <div>
-              <h3 className="text-2xl text-gray-900" style={FONT}>Results by team quality</h3>
-              <p className="mt-1 text-sm text-gray-600">
+              <h3 className="text-2xl text-[#1c1c1c]" style={FONT}>Results by team quality</h3>
+              <p className="mt-1 text-sm text-[#5c5c5c]">
                 How each team quality tier finished. Team quality blends each team&apos;s league rank in DVOA (two-thirds) and SRS
                 (one-third); teams with no DVOA rank use SRS alone.
               </p>
@@ -326,9 +326,9 @@ export default function RestingStartersPage() {
                     <div>
                       <b>{b.name}</b>
                       <br />
-                      <span className="text-xs text-gray-500">{b.range}</span>
+                      <span className="text-xs text-[#5c5c5c]">{b.range}</span>
                     </div>
-                    <div className="flex h-7 overflow-hidden rounded bg-gray-200">
+                    <div className="flex h-7 overflow-hidden rounded bg-[#ebebea]">
                       {FINISH_ORDER.map((f) =>
                         c[f] ? (
                           <span
@@ -349,7 +349,7 @@ export default function RestingStartersPage() {
                     <div>
                       {b.teams.length}
                       <br />
-                      <span className="text-xs text-gray-500">teams</span>
+                      <span className="text-xs text-[#5c5c5c]">teams</span>
                     </div>
                   </div>
                 );
@@ -357,8 +357,8 @@ export default function RestingStartersPage() {
               <OutcomeKey />
             </div>
 
-            <div className="space-y-3 text-gray-700">
-              <h3 className="flex items-center gap-2 text-2xl text-gray-900" style={FONT}>
+            <div className="space-y-3 text-[#1c1c1c]">
+              <h3 className="flex items-center gap-2 text-2xl text-[#1c1c1c]" style={FONT}>
                 <NFLLogo abbr="BUF" size={28} />
                 What it means for the Bills
               </h3>
@@ -389,9 +389,9 @@ export default function RestingStartersPage() {
 
         <Section id="every-team">
           <H2>Every team, newest first</H2>
-          <p className="mt-1 text-sm text-gray-600 sm:text-base">One card per 1 seed. A green border marks a Super Bowl winner.</p>
+          <p className="mt-1 text-sm text-[#5c5c5c] sm:text-base">One card per 1 seed. A green border marks a Super Bowl winner.</p>
 
-          <div className="my-5 grid grid-cols-1 gap-3 text-sm text-gray-700 md:grid-cols-6">
+          <div className="my-5 grid grid-cols-1 gap-3 text-sm text-[#1c1c1c] md:grid-cols-6">
             {[
               {
                 span: 'md:col-span-3',
@@ -419,8 +419,8 @@ export default function RestingStartersPage() {
                 p: 'How the starting QB was used in the games left after clinching. Played through is most of every game, Rested is half or less (or sitting out) in every game, and Mixed is some of each.',
               },
             ].map((b) => (
-              <div key={b.h} className={`rounded-xl bg-gray-50 px-4 py-3 ${b.span}`}>
-                <b className="mb-1 block text-xl leading-tight text-gray-900" style={FONT}>{b.h}</b>
+              <div key={b.h} className={`rounded-xl bg-[#f5f5f4] px-4 py-3 ${b.span}`}>
+                <b className="mb-1 block text-xl leading-tight text-[#1c1c1c]" style={FONT}>{b.h}</b>
                 {b.p}
               </div>
             ))}
@@ -431,13 +431,13 @@ export default function RestingStartersPage() {
 
         <Section id="strength-luck">
           <H2>Team quality vs luck</H2>
-          <p className="mt-1 text-sm text-gray-600 sm:text-base">
+          <p className="mt-1 text-sm text-[#5c5c5c] sm:text-base">
             Each dot is one team. Left to right shows luck: how many more games it won than its scoring predicted. The three bands
             show team quality. Champions are the dark green dots.
           </p>
           <QualityLuckChart />
           <OutcomeKey round />
-          <div className="mt-5 grid grid-cols-1 gap-4 text-gray-700 md:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-4 text-[#1c1c1c] md:grid-cols-3">
             <div className="border-t-[3px] pt-2" style={{ borderColor: '#0b8239' }}>
               <b className="block text-4xl leading-none" style={{ ...FONT, color: '#1a7f3c' }}>
                 {eliteChamps.length} of {champs.length}
@@ -445,15 +445,15 @@ export default function RestingStartersPage() {
               champions were Elite{eliteChamps.length ? `: ${names(eliteChamps)}` : ''}. The other {champs.length - eliteChamps.length}{' '}
               {strongChamps.length === champs.length - eliteChamps.length ? 'were Strong' : 'were Strong or Middling'}.
             </div>
-            <div className="border-t-[3px] border-gray-800 pt-2">
-              <b className="block text-4xl leading-none text-gray-900" style={FONT}>
+            <div className="border-t-[3px] border-[#22252a] pt-2">
+              <b className="block text-4xl leading-none text-[#1c1c1c]" style={FONT}>
                 {won(middling)} of {middling.length}
               </b>
               Middling teams won it all, though {middling.filter((t) => t.finish === 'lost-sb').length} of the {middling.length} lost
               in the Super Bowl.
             </div>
-            <div className="border-t-[3px] border-gray-800 pt-2">
-              <b className="block text-4xl leading-none text-gray-900" style={FONT}>
+            <div className="border-t-[3px] border-[#22252a] pt-2">
+              <b className="block text-4xl leading-none text-[#1c1c1c]" style={FONT}>
                 {won(veryLucky)} of {veryLucky.length}
               </b>
               very lucky teams won the title, though {veryLucky.filter((t) => t.finish === 'lost-sb').length} lost in the Super Bowl.
@@ -462,8 +462,8 @@ export default function RestingStartersPage() {
         </Section>
 
         <Section id="sources">
-          <h2 className="text-2xl text-gray-900" style={FONT}>Sources and notes</h2>
-          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-gray-600">
+          <h2 className="text-2xl text-[#1c1c1c]" style={FONT}>Sources and notes</h2>
+          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[#5c5c5c]">
             <li>Records, scores, playoff results, SRS ranks, expected wins and close-game records: Pro Football Reference team season and game pages (pro-football-reference.com).</li>
             <li>Who started and how long starters played: Pro Football Reference box scores and play-by-play, with AP and ESPN game recaps.</li>
             <li>
@@ -484,7 +484,7 @@ export default function RestingStartersPage() {
             <li>Some clinch dates come from working through that season&apos;s standings and tiebreakers rather than a news story from the day: the 1990 and 1992 49ers, 1998 Broncos and Vikings, 1997 Chiefs, and 2001 and 2004 Steelers.</li>
             <li>Days off count from the last regular-season game the starting QB played most of. The 1990 Bills&apos; 34 days reach back to Dec 9 because Jim Kelly was hurt on Dec 15, so their &quot;QB rested throughout&quot; reflects an injury, not rest.</li>
           </ul>
-          <p className="mt-3 text-sm text-gray-600">
+          <p className="mt-3 text-sm text-[#5c5c5c]">
             Research and graphic compiled December 2026 from public data. Team logos show each franchise&apos;s current mark. Not
             affiliated with the NFL or any team.
           </p>

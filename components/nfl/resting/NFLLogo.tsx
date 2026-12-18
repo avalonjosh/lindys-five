@@ -17,7 +17,7 @@ export default function NFLLogo({
     return (
       <span
         aria-hidden="true"
-        className={`inline-flex flex-shrink-0 items-center justify-center rounded-full bg-gray-200 font-bold text-gray-600 ${className}`}
+        className={`inline-flex flex-shrink-0 items-center justify-center rounded-full bg-[#ebebea] font-bold text-[#5c5c5c] ${className}`}
         style={{ width: size, height: size, fontSize: Math.max(8, Math.round(size * 0.36)) }}
       >
         {abbr}
