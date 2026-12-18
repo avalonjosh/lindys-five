@@ -280,7 +280,7 @@ export default function PerfectPath({
   const conf = team.conf;
   const oconf = conf === 'AFC' ? 'NFC' : 'AFC';
   const RN = ['Wild Card', 'Divisional', `${conf} Championship`, 'Super Bowl'];
-  const short = (r: number) => (r === 2 ? `${conf} title` : RN[r]);
+  const short = (r: number) => (r === 2 ? `${conf} Title` : RN[r]);
   const rounds = branch === 1 ? [1, 2, 3] : [0, 1, 2, 3];
 
   const calc = useMemo(() => {

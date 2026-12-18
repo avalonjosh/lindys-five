@@ -41,7 +41,7 @@ export function parsePPShare(raw: Raw): PPShare | null {
 export const ppShareConf = (s: PPShare) => NFL_CONFERENCE_OF(s.team.abbreviation) || 'Conference';
 
 export function ppShareRounds(s: PPShare): { round: string; opp: NFLTeamConfig | null }[] {
-  const names = ['Wild Card', 'Divisional', `${ppShareConf(s)} title`, 'Super Bowl'];
+  const names = ['Wild Card', 'Divisional', `${ppShareConf(s)} Title`, 'Super Bowl'];
   return names.map((round, i) => ({ round, opp: s.picks[i] })).slice(s.oneSeed ? 1 : 0);
 }
 
