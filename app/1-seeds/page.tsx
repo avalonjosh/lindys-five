@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteFooter from '@/components/SiteFooter';
 import NFLLogo from '@/components/nfl/resting/NFLLogo';
+import TileBoard from '@/components/nfl/resting/TileBoard';
 import TeamCards from '@/components/nfl/resting/TeamCards';
 import QualityLuckChart from '@/components/nfl/resting/QualityLuckChart';
 import { BILLS_NOW, FIRST_SEASON, LAST_SEASON, ONE_SEED_TEAMS, type Finish, type OneSeedTeam } from '@/lib/data/nflOneSeedsRest';
@@ -248,15 +249,15 @@ export default function RestingStartersPage() {
               ))}
             </div>
 
-            <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2">
-              {T.map((t) => {
+            <TileBoard total={N} shown={12}>
+              {T.map((t, i) => {
                 const fs = FINISH_STYLE[t.finish];
                 const champ = t.finish === 'won-sb';
                 return (
                   <div
                     key={`${t.year}-${t.abbr}`}
                     aria-label={champ ? `${t.year} ${t.name}, Super Bowl champion` : undefined}
-                    className="relative flex items-center gap-1.5 rounded-md px-1.5 py-1.5 text-xs leading-tight"
+                    className={`relative flex items-center gap-1.5 rounded-md px-1.5 py-1.5 text-xs leading-tight ${i >= 12 ? 'max-sm:group-data-[open=false]:hidden' : ''}`}
                     style={{
                       background: fs.bg,
                       color: fs.text,
@@ -278,7 +279,7 @@ export default function RestingStartersPage() {
                   </div>
                 );
               })}
-            </div>
+            </TileBoard>
             <OutcomeKey star />
 
             <div className="mt-5 flex flex-wrap gap-1.5 sm:gap-2">
