@@ -333,7 +333,7 @@ export default function RestingStartersPage() {
               <h3 className="text-2xl text-[#1c1c1c]" style={FONT}>Results by team quality</h3>
               <p className="mt-1 text-sm text-[#5c5c5c]">
                 How each team quality tier finished. Team quality blends each team&apos;s league rank in DVOA (two-thirds) and SRS
-                (one-third); teams with no DVOA rank use SRS alone.
+                (one-third).
               </p>
               {byTier.map((b) => {
                 const c = countFinishes(b.teams);
@@ -412,7 +412,7 @@ export default function RestingStartersPage() {
               {
                 span: 'md:col-span-3',
                 h: 'Team quality',
-                p: "A blend of two league ranks: DVOA (FTN's play-by-play efficiency) counts two-thirds and SRS (Pro Football Reference's point margin adjusted for schedule) counts one-third, rounded to the nearest rank. Teams with no DVOA rank, mostly before 2000, use SRS alone. Elite is a blended 1st or 2nd, Strong is 3rd to 5th, Middling is 6th or lower.",
+                p: "A blend of two league ranks: DVOA (FTN's play-by-play efficiency) counts two-thirds and SRS (Pro Football Reference's point margin adjusted for schedule) counts one-third, rounded to the nearest rank. Elite is a blended 1st or 2nd, Strong is 3rd to 5th, Middling is 6th or lower.",
               },
               {
                 span: 'md:col-span-3',
@@ -483,13 +483,11 @@ export default function RestingStartersPage() {
             <li>Records, scores, playoff results, SRS ranks, expected wins and close-game records: Pro Football Reference team season and game pages (pro-football-reference.com), cross-checked against Wikipedia season pages and box scores.</li>
             <li>Who started and how long starters played: Pro Football Reference box scores and play-by-play, with AP and ESPN game recaps.</li>
             <li>
-              DVOA ranks: FTN&apos;s final 2023 and 2024 ratings, plus Football Outsiders figures quoted by ESPN, The Ringer and
-              other outlets for earlier seasons. Football Outsiders&apos; own pages are no longer online and FTN&apos;s historical
-              archive is not free to read, so older ranks are hard to check. Cards show SRS only where no rank was found, and mark
-              a rank as unconfirmed when it rests on a single secondary source or sources disagree (
-              {T.filter((t) => t.dvoaUnconfirmed).length} of the {T.filter((t) => t.dvoaRank != null).length} ranks shown). DVOA
-              has also been recalculated over the years, so a rank can differ between versions. Team quality tiers lean on DVOA
-              where a rank exists (two-thirds DVOA, one-third SRS), so an unconfirmed DVOA rank can move a team&apos;s tier.
+              DVOA ranks: for 1990 through 2019, Football Outsiders&apos; own season tables as saved by the Internet Archive in
+              2020 (footballoutsiders.com, team efficiency by year). For 2020 on, final ratings as reported by Football Outsiders
+              and FTN. DVOA has been recalculated over the years, so a rank here can differ from the one published at the end of
+              that season. For example, the 2018 Saints were 4th in the original final table and are 2nd in the later version used
+              here.
             </li>
             <li>Clinch dates: news coverage and Wikipedia season pages, checked against the standings. A few early dates come from working through that season&apos;s standings and tiebreakers, with no news story from the day: the 1990 49ers and Bills, 1991 Washington, and the 1994 Steelers and 49ers.</li>
             {T.some((t) => t.luckIsEstimate) && (
