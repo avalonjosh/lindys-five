@@ -195,10 +195,10 @@ export default function RestingStartersPage() {
   ];
 
   const figs = [
-    { big: String(N), text: `1 seeds clinched early since ${FIRST_SEASON}` },
-    { big: `${pct(reached(T), N)}%`, text: `reached the Super Bowl (${reached(T)} of ${N})` },
-    { big: `${pct(all['won-sb'], N)}%`, text: `won the Super Bowl (${all['won-sb']} of ${N})`, green: true },
-    { big: `${pct(all['lost-first'], N)}%`, text: `lost their first playoff game (${all['lost-first']} of ${N})` },
+    { big: String(N), text: '1 seeds clinched early', sub: `since ${FIRST_SEASON}` },
+    { big: `${pct(reached(T), N)}%`, text: 'reached the Super Bowl', sub: `${reached(T)} of ${N}` },
+    { big: `${pct(all['won-sb'], N)}%`, text: 'won the Super Bowl', sub: `${all['won-sb']} of ${N}`, green: true },
+    { big: `${pct(all['lost-first'], N)}%`, text: 'lost their first playoff game', sub: `${all['lost-first']} of ${N}` },
   ];
 
   const pill = 'rounded-full border border-[#c9ccd1] bg-white px-4 py-2 text-sm font-semibold text-[#1c1c1c] hover:bg-[#ebebea]';
@@ -223,13 +223,14 @@ export default function RestingStartersPage() {
             regular-season games, and how far each one went in the playoffs.
           </p>
           <div className="mt-6">
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
               {figs.map((f) => (
-                <div key={f.text}>
-                  <b className="block text-5xl leading-none md:text-6xl" style={{ ...FONT, color: f.green ? '#1a7f3c' : '#1c1c1c' }}>
+                <div key={f.text} className="rounded-lg border border-[#e4e4e2] bg-white px-3 py-2.5 md:rounded-none md:border-0 md:bg-transparent md:p-0">
+                  <b className="block text-4xl leading-none md:text-6xl" style={{ ...FONT, color: f.green ? '#1a7f3c' : '#1c1c1c' }}>
                     {f.big}
                   </b>
-                  <span className="mt-1 block text-sm text-[#5c5c5c]">{f.text}</span>
+                  <span className="mt-1 block text-[13px] leading-snug text-[#1c1c1c] md:text-sm">{f.text}</span>
+                  <span className="block text-xs text-[#5c5c5c] md:text-sm">{f.sub}</span>
                 </div>
               ))}
             </div>

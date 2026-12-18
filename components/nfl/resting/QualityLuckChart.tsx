@@ -80,9 +80,11 @@ export default function QualityLuckChart() {
             <text x={PAD} y={b.top + 22} fill="#22252a" fontSize={18} fontWeight={700}>
               {b.name}
             </text>
-            <text x={PAD + b.name.length * 10 + 14} y={b.top + 21} fill="#5c5c5c">
-              {SUB[b.name]}
-            </text>
+            {W >= 520 && (
+              <text x={PAD + b.name.length * 10 + 14} y={b.top + 21} fill="#5c5c5c">
+                {SUB[b.name]}
+              </text>
+            )}
             {b.dots.map(({ t, x, lane, label }) => {
               const cy = b.top + 38 + lane * LANE;
               const champ = t.finish === 'won-sb';
