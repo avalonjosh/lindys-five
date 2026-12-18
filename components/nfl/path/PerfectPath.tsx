@@ -824,13 +824,13 @@ export default function PerfectPath({
             );
           })}
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 lg:mt-auto lg:pt-4">
+        <div className="mt-3 flex items-center gap-3 lg:mt-auto lg:pt-4">
           {odds && pp ? (
             <>
-              <b className="rounded-full px-3.5 pb-1 pt-1.5 text-[28px] font-normal leading-none sm:text-3xl" style={{ ...FONT, background: tc, color: tt, boxShadow: `inset 0 -3px 0 ${ta}` }}>
+              <b className="flex-none whitespace-nowrap rounded-full px-3.5 pb-1 pt-1.5 text-[28px] font-normal leading-none sm:text-3xl" style={{ ...FONT, background: tc, color: tt, boxShadow: `inset 0 -3px 0 ${ta}` }}>
                 {odds}
               </b>
-              <span className="text-[13px] text-[#5c5c5c]">
+              <span className="min-w-0 text-[13px] leading-snug text-[#5c5c5c]">
                 {pp.p >= 0.01 ? `${ppPct(pp.p)} chance. ` : ''}
                 {ppLabel(pp.p)}, {nm} win every game
               </span>
@@ -863,16 +863,7 @@ export default function PerfectPath({
             Copy text
           </button>
         </div>
-        {top3.length > 0 && (
-          <p className="mt-2 text-[13px] text-[#5c5c5c] lg:hidden">
-            {top3.map((x) => (
-              <span key={x} className="block">
-                {x}
-              </span>
-            ))}
-          </p>
-        )}
-        <span aria-live="polite" className="mt-1 block min-h-[18px] text-[13px] lg:min-h-0" style={{ color: GOOD }}>
+        <span aria-live="polite" className="mt-1 block text-[13px] empty:hidden" style={{ color: GOOD }}>
           {copied}
         </span>
       </section>
