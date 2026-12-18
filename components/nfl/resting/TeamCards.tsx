@@ -109,17 +109,19 @@ function TeamCard({ t }: { t: OneSeedTeam }) {
         <span className="rounded-md border border-[#22252a] bg-white px-2 py-0.5 text-[#22252a]">
           {QB_USE_LABEL[use]} ({qbUseDetail(t)})
         </span>
-        <span
-          className="rounded-md border border-[#e4e4e2] bg-white px-2 py-0.5"
-          title={`From the team's game in the week it clinched (${t.clinchToPlayoff.from}) to the first playoff game (${t.daysOff.to})`}
-        >
-          Clinch to playoffs: <b>{t.clinchToPlayoff.days}</b> days
-        </span>
-        <span
-          className="rounded-md border border-[#e4e4e2] bg-white px-2 py-0.5"
-          title={`From the last game the starting QB played most of (${t.daysOff.from}) to the first playoff game (${t.daysOff.to})`}
-        >
-          QB rest: <b>{t.daysOff.days}</b> days, since {t.daysOff.from}
+        <span className="flex basis-full flex-wrap gap-1.5 whitespace-nowrap sm:basis-auto">
+          <span
+            className="rounded-md border border-[#e4e4e2] bg-white px-1.5 py-0.5 sm:px-2"
+            title={`From the team's game in the week it clinched (${t.clinchToPlayoff.from}) to the first playoff game (${t.daysOff.to})`}
+          >
+            Clinch to playoffs: <b>{t.clinchToPlayoff.days}</b> days
+          </span>
+          <span
+            className="rounded-md border border-[#e4e4e2] bg-white px-1.5 py-0.5 sm:px-2"
+            title={`From the last game the starting QB played most of (${t.daysOff.from}) to the first playoff game (${t.daysOff.to})`}
+          >
+            QB rest: <b>{t.daysOff.days}</b> days<span className="hidden sm:inline">, since {t.daysOff.from}</span>
+          </span>
         </span>
       </div>
 
