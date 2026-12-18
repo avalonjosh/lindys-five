@@ -465,24 +465,24 @@ export default function RestingStartersPage() {
         <Section id="sources">
           <h2 className="text-2xl text-[#1c1c1c]" style={FONT}>Sources and notes</h2>
           <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[#5c5c5c]">
-            <li>Records, scores, playoff results, SRS ranks, expected wins and close-game records: Pro Football Reference team season and game pages (pro-football-reference.com).</li>
+            <li>Records, scores, playoff results, SRS ranks, expected wins and close-game records: Pro Football Reference team season and game pages (pro-football-reference.com), cross-checked against Wikipedia season pages and box scores.</li>
             <li>Who started and how long starters played: Pro Football Reference box scores and play-by-play, with AP and ESPN game recaps.</li>
             <li>
-              DVOA ranks: FTN&apos;s final 2023 and 2024 ratings, plus Football Outsiders figures quoted by ESPN and The Ringer for
-              earlier seasons. Most DVOA ranks before 2000 are not on a public page, so those cards show SRS only. Cards mark a rank
-              as unconfirmed when it could not be checked on a public page ({T.filter((t) => t.dvoaUnconfirmed).length} of the{' '}
-              {T.filter((t) => t.dvoaRank != null).length} ranks shown). Team quality tiers lean on DVOA where a rank exists
-              (two-thirds DVOA, one-third SRS), so an unconfirmed DVOA rank can move a team&apos;s tier. SRS is confirmed for every
-              team.
+              DVOA ranks: FTN&apos;s final 2023 and 2024 ratings, plus Football Outsiders figures quoted by ESPN, The Ringer and
+              other outlets for earlier seasons. Football Outsiders&apos; own pages are no longer online and FTN&apos;s historical
+              archive is not free to read, so older ranks are hard to check. Cards show SRS only where no rank was found, and mark
+              a rank as unconfirmed when it rests on a single secondary source or sources disagree (
+              {T.filter((t) => t.dvoaUnconfirmed).length} of the {T.filter((t) => t.dvoaRank != null).length} ranks shown). DVOA
+              has also been recalculated over the years, so a rank can differ between versions. Team quality tiers lean on DVOA
+              where a rank exists (two-thirds DVOA, one-third SRS), so an unconfirmed DVOA rank can move a team&apos;s tier.
             </li>
-            <li>Clinch dates: Wikipedia season pages and news coverage, checked against the standings.</li>
+            <li>Clinch dates: news coverage and Wikipedia season pages, checked against the standings. A few early dates come from working through that season&apos;s standings and tiebreakers, with no news story from the day: the 1990 49ers and Bills, 1991 Washington, and the 1994 Steelers and 49ers.</li>
             {T.some((t) => t.luckIsEstimate) && (
               <li>Expected wins for the {names(T.filter((t) => t.luckIsEstimate))} are estimates and are marked &quot;about&quot;.</li>
             )}
             {emptySeasons.length > 0 && (
               <li>No 1 seed in {emptyList} clinched before the final week, so those seasons have no team here.</li>
             )}
-            <li>Some clinch dates come from working through that season&apos;s standings and tiebreakers rather than a news story from the day: the 1990 and 1992 49ers, 1998 Broncos and Vikings, 1997 Chiefs, and 2001 and 2004 Steelers.</li>
             <li>Days off count from the last regular-season game the starting QB played most of. The 1990 Bills&apos; 34 days reach back to Dec 9 because Jim Kelly was hurt on Dec 15, so their &quot;QB rested throughout&quot; reflects an injury, not rest.</li>
           </ul>
           <p className="mt-3 text-sm text-[#5c5c5c]">
