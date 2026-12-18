@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import SiteFooter from '@/components/SiteFooter';
 import NFLLogo from '@/components/nfl/resting/NFLLogo';
 import TeamCards from '@/components/nfl/resting/TeamCards';
@@ -209,14 +208,13 @@ export default function RestingStartersPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="border-b border-gray-200" style={{ background: '#f5f5f4' }}>
         <div className="mx-auto max-w-5xl px-4 py-6 md:py-10">
-          <Link
-            href="/"
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-lg leading-none text-gray-900 shadow-sm transition-colors hover:bg-gray-100"
-            style={FONT}
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Lindy&apos;s Five
-          </Link>
+          <div className="mb-4 text-center md:mb-6">
+            <Link href="/" className="inline-block">
+              <p className="text-xl font-bold text-gray-500 transition-colors hover:text-gray-900 md:text-2xl" style={FONT}>
+                Lindy&apos;s Five
+              </p>
+            </Link>
+          </div>
           <h1 className="text-4xl leading-none text-gray-900 md:text-6xl" style={FONT}>
             Does resting starters pay off in the playoffs?
           </h1>
