@@ -191,7 +191,6 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     finish: 'lost-conf',
     srsRank: 1,
     dvoaRank: 4,
-    dvoaUnconfirmed: true,
     luck: 1.8,
     closeGames: '5-2',
     daysOff: { days: 21, from: 'Dec 23', to: 'Jan 13' },
@@ -647,7 +646,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     record: '13-3',
     gamesLeft: 1,
     gamesAfterClinch: [
-      { qb: 'most', note: 'Won 25-13 vs NO. Grbac started in his return from a broken collarbone and threw 14 of 19 passes; Gannon threw a late TD.' },
+      { qb: 'most', note: 'Won 25-13 vs NO. Grbac started in his return from a broken collarbone and threw 14 of 18 Chiefs passes; Gannon led two 4th-quarter TD drives.' },
     ],
     playoffRun: [
       { result: 'L', opp: 'DEN', score: '10-14' },
