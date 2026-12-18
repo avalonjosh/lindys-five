@@ -32,30 +32,30 @@ export default async function PerfectPathPage() {
   const dvoaCurrent = NFL_DVOA_SEASON === season;
 
   return (
-    <div className="min-h-screen bg-white text-[#1c1c1c]">
-      <header className="border-b border-[#e4e4e2]" style={{ background: '#f5f5f4' }}>
-        <div className="mx-auto max-w-6xl px-4 pb-6 pt-6 text-center md:pb-8 md:pt-10">
-          <div className="mb-4 md:mb-6">
-            <Link href="/" className="inline-block">
-              <p className="text-xl font-bold text-[#5c5c5c] transition-colors hover:text-[#1c1c1c] md:text-2xl" style={FONT}>
-                Lindy&apos;s Five
-              </p>
-            </Link>
-          </div>
-          <h1 className="text-4xl leading-none text-[#1c1c1c] md:text-6xl" style={FONT}>
-            Build your team&apos;s perfect path
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-base text-[#5c5c5c] md:text-lg">
-            Pick who you want your team to face in each round. Only teams that can still get there show up, and every pick updates the odds.
-          </p>
+    <div className="min-h-screen bg-[#f4f4f1] text-[#1c1c1c]">
+      <header className="border-b border-[#e2e3df] bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-3 text-center md:py-4">
+          <Link href="/" className="inline-block align-middle">
+            <p className="text-xl font-bold leading-none text-[#5c5c5c] transition-colors hover:text-[#1c1c1c] md:text-2xl" style={FONT}>
+              Lindy&apos;s Five
+            </p>
+          </Link>
         </div>
       </header>
+      <div className="mx-auto max-w-6xl px-4 pt-6 text-center md:pt-8">
+        <h1 className="text-4xl leading-none text-[#1c1c1c] md:text-6xl" style={FONT}>
+          Build your team&apos;s perfect path
+        </h1>
+        <p className="mx-auto mt-3 max-w-2xl text-base text-[#5c5c5c] md:text-lg">
+          Pick who you want your team to face in each round. Only teams that can still get there show up, and every pick updates the odds.
+        </p>
+      </div>
 
       <main className="mx-auto max-w-6xl px-4 pb-10">
         {live ? (
           <PerfectPath data={data} dvoa={dvoaCurrent ? NFL_DVOA : {}} />
         ) : (
-          <p className="mx-auto mt-8 max-w-xl rounded-2xl border border-[#e4e4e2] bg-[#f5f5f4] p-4 text-center text-[#5c5c5c]">
+          <p className="mx-auto mt-8 max-w-xl rounded-2xl border border-[#e4e4e2] bg-white p-4 text-center text-[#5c5c5c]">
             {data
               ? 'The regular season is over, so the playoff field is set. Perfect Path comes back when next season is under way.'
               : "We couldn't load the standings just now. Try again in a few minutes."}
