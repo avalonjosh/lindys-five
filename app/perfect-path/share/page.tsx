@@ -40,7 +40,7 @@ export default async function PerfectPathSharePage({ searchParams }: Props) {
 
   return (
     <div className="min-h-screen bg-[#f4f4f1] text-[#1c1c1c]">
-      <header className="border-b border-[#e2e3df] bg-white">
+      <header className="border-b border-[#e2e3df] bg-[#f4f4f1]">
         <div className="mx-auto max-w-6xl px-4 py-3 text-center md:py-4">
           <Link href="/" className="inline-block align-middle">
             <p className="text-xl font-bold leading-none text-[#5c5c5c] transition-colors hover:text-[#1c1c1c] md:text-2xl" style={FONT}>
