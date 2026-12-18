@@ -46,7 +46,7 @@ const names = (a: OneSeedTeam[]) => {
 
 const FONT = { fontFamily: 'Bebas Neue, sans-serif' };
 const COLUMNS: { key: Finish | 'reached'; label: string; short: string }[] = [
-  { key: 'lost-first', label: 'Lost first playoff game', short: 'Lost first' },
+  { key: 'lost-first', label: 'Lost first playoff game', short: 'Lost div' },
   { key: 'lost-conf', label: 'Lost conference title game', short: 'Lost conf' },
   { key: 'lost-sb', label: 'Lost Super Bowl', short: 'Lost SB' },
   { key: 'won-sb', label: 'Won Super Bowl', short: 'Won SB' },

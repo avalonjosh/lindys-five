@@ -19,7 +19,7 @@ export const FINISH_STYLE: Record<
   'won-sb': { label: 'Won Super Bowl', short: 'Won SB', bg: '#0b8239', border: '#0b4d24', text: '#ffffff', tint: '#eef8f1' },
   'lost-sb': { label: 'Lost Super Bowl', short: 'Lost SB', bg: '#a6d96a', border: '#8cc653', text: '#1c1c1c', tint: '#f5fbef' },
   'lost-conf': { label: 'Lost conf title', short: 'Lost conf title', bg: '#e9a23b', border: '#e9a23b', text: '#1c1c1c', tint: '#fffaf0' },
-  'lost-first': { label: 'Lost first game', short: 'Lost first game', bg: '#b84a3e', border: '#b84a3e', text: '#ffffff', tint: '#fdf6f5' },
+  'lost-first': { label: 'Lost div round', short: 'Lost div round', bg: '#b84a3e', border: '#b84a3e', text: '#ffffff', tint: '#fdf6f5' },
 };
 
 export const QB_USE_LABEL: Record<QBUse, string> = {
