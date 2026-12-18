@@ -77,7 +77,7 @@ function H2({ children }: { children: React.ReactNode }) {
 
 function ColumnHeader() {
   return (
-    <div className="hidden grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] items-end gap-2.5 border-b border-[#e4e4e2] px-2.5 py-2 text-xs font-semibold leading-tight text-[#5c5c5c] sm:grid">
+    <div className="hidden grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] items-end gap-2.5 border-b border-[#e4e4e2] px-2.5 py-2 text-xs font-semibold leading-tight text-[#5c5c5c] sm:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1.3fr)_repeat(3,minmax(0,1fr))] lg:whitespace-nowrap">
       <div>Group</div>
       {COLUMNS.map((c) => (
         <div key={c.key} style={c.key === 'reached' ? { color: '#1a7f3c' } : undefined}>
@@ -97,7 +97,7 @@ function GroupRows({ rows }: { rows: GroupRow[] }) {
         return (
           <div
             key={r.label}
-            className={`grid grid-cols-5 items-end gap-1.5 border-b border-[#e4e4e2] px-2.5 py-2.5 sm:grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] sm:gap-2.5 ${i % 2 ? '' : 'bg-[#f5f5f4]'}`}
+            className={`grid grid-cols-5 items-end gap-1.5 border-b border-[#e4e4e2] px-2.5 py-2.5 sm:grid-cols-[minmax(0,1.6fr)_repeat(5,minmax(0,1fr))] sm:gap-2.5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1.3fr)_repeat(3,minmax(0,1fr))] ${i % 2 ? '' : 'bg-[#f5f5f4]'}`}
           >
             <div className="col-span-5 sm:col-span-1">
               <b className="block font-semibold leading-tight text-[#1c1c1c]">{r.label}</b>
