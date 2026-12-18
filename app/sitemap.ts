@@ -85,6 +85,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
+      url: `${BASE_URL}/perfect-path`,
+      changeFrequency: 'daily',
+      priority: 0.7,
+    },
+    {
       url: `${BASE_URL}/mlb/watch`,
       changeFrequency: 'daily',
       priority: 0.9,

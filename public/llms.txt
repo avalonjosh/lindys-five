@@ -104,6 +104,7 @@ Predict the winner of every game of a team's NFL regular season, save dated pick
 - [Pick the Bills](https://www.lindysfive.com/pick-the-bills): Buffalo Bills season picks — the flagship page.
 - All 32 teams follow the same pattern: /pick-the-chiefs, /pick-the-eagles, /pick-the-cowboys, /pick-the-jets, /pick-the-giants, /pick-the-panthers, /pick-the-cardinals, /pick-the-49ers, and so on (team nicknames).
 - [NFL Playoff Odds](https://www.lindysfive.com/nfl/playoff-odds): Playoff, division title and #1 seed odds plus projected wins for all 32 NFL teams, from 10,000 simulations of the remaining schedule (backtested on 2021-2025). Each Pick the {Team} page also shows its team's odds.
+- [Perfect Path](https://www.lindysfive.com/perfect-path): Pick a team still in the playoff race and choose its opponent in each playoff round; the page shows how likely that path is, which opponents are still possible and which remaining games to root for, from 100,000 simulations of the rest of the season.
 - Each NFL team also has a TV and streaming guide at /nfl/{team}/watch, e.g. [How to watch the Buffalo Bills](https://www.lindysfive.com/nfl/bills/watch): every game's network, national vs regional games, and streaming options.
 
 ## Blog
