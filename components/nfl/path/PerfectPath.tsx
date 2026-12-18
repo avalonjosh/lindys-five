@@ -408,6 +408,11 @@ export default function PerfectPath({
   const chosen = rounds.filter((r) => picks[r] >= 0);
   const pp = calc?.pp;
   const odds = !pp ? null : pp.c === 0 ? null : pp.c < 20 ? `Rarer than 1 in ${Math.round(SIMS / 20).toLocaleString('en-US')}` : ppOneIn(pp.p);
+  const under = (p: number) => (p < 0.01 ? 'under 1%' : ppPct(p));
+  const oddsLine =
+    pp && calc
+      ? `${nm} win the Super Bowl: ${under(calc.all)}. ${chosen.length ? 'This exact path' : branch === 1 ? 'As the 1 seed, any opponents' : 'From wild card weekend, any opponents'}: ${under(pp.p)}.`
+      : '';
   const matchup = (r: number) => (calc && picks[r] >= 0 ? ppPct(calc.dists[r].find((x) => x.i === picks[r])?.p ?? 0) : '');
 
   const note = (msg: string) => {
@@ -713,8 +718,7 @@ export default function PerfectPath({
             </div>
             {pp && calc && (
               <p className="mx-auto mt-3 hidden max-w-sm text-[13px] text-[#5c5c5c] lg:block">
-                Chance the {nm} win the Super Bowl with {chosen.length ? 'these opponents' : 'any opponents'}, on this seed branch ({ppPct(pp.p)}). Any
-                path, any seed: {ppPct(calc.all)}.
+                {oddsLine}
               </p>
             )}
           </div>
@@ -731,8 +735,7 @@ export default function PerfectPath({
             </p>
             {pp && calc && (
               <p className="mx-auto mt-2 max-w-sm text-[13px] text-[#5c5c5c] lg:hidden">
-                Chance the {nm} win the Super Bowl with {chosen.length ? 'these opponents' : 'any opponents'}, on this seed branch ({ppPct(pp.p)}). Any
-                path, any seed: {ppPct(calc.all)}.
+                {oddsLine}
               </p>
             )}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
