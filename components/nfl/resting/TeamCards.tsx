@@ -44,13 +44,11 @@ function Chip({
       aria-pressed={on}
       title={title}
       onClick={onClick}
-      className="-ml-px inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap border px-2 py-1 text-xs first:ml-0 first:rounded-l-md last:rounded-r-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1c1c]"
+      className="inline-flex min-h-8 items-center justify-center gap-1 whitespace-nowrap rounded-md border px-1 py-1 text-xs sm:gap-1.5 sm:px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1c1c]"
       style={{
         background: on ? tint : '#ffffff',
         borderColor: on ? color : '#d6d6d3',
         fontWeight: on ? 600 : 500,
-        position: 'relative',
-        zIndex: on ? 1 : 0,
       }}
     >
       <i className="h-2 w-2 rounded-full" style={{ background: color }} />
@@ -226,10 +224,10 @@ export default function TeamCards() {
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-start gap-x-4 gap-y-3">
-        <div role="group" aria-label="Filter by result" className="flex flex-col gap-1.5">
+      <div className="mb-4 grid grid-cols-2 items-start gap-x-3 gap-y-3 sm:flex sm:flex-wrap sm:gap-x-4">
+        <div role="group" aria-label="Filter by result" className="col-span-2 flex flex-col gap-1.5">
           <span className={groupLabel}>Result</span>
-          <div className="flex flex-wrap gap-y-1">
+          <div className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap">
             {FINISH_ORDER.map((f) => (
               <Chip
                 key={f}
@@ -243,18 +241,18 @@ export default function TeamCards() {
             ))}
           </div>
         </div>
-        <div role="group" aria-label="Filter by games left when clinched" className="flex flex-col gap-1.5">
+        <div role="group" aria-label="Filter by games left when clinched" className="col-span-2 flex flex-col gap-1.5">
           <span className={groupLabel}>Games left when clinched</span>
-          <div className="flex flex-wrap gap-y-1">
+          <div className="grid grid-cols-3 gap-1 sm:flex sm:flex-wrap">
             {leftValues.map((n) => {
               const label = `${n} game${n > 1 ? 's' : ''} left`;
               return <Chip key={n} on={lefts.includes(n)} onClick={() => setLefts(toggle(lefts, n))} label={label} title={label} />;
             })}
           </div>
         </div>
-        <div role="group" aria-label="Filter by how the QB was used" className="flex flex-col gap-1.5">
+        <div role="group" aria-label="Filter by how the QB was used" className="col-span-2 flex flex-col gap-1.5">
           <span className={groupLabel}>QB in games after clinching</span>
-          <div className="flex flex-wrap gap-y-1">
+          <div className="grid grid-cols-3 gap-1 sm:flex sm:flex-wrap">
             {QB_ORDER.map((u) => (
               <Chip key={u} on={uses.includes(u)} onClick={() => setUses(toggle(uses, u))} label={QB_SHORT[u]} title={QB_USE_LABEL[u]} />
             ))}
@@ -294,7 +292,7 @@ export default function TeamCards() {
             </select>
           </div>
         </div>
-        <div className="flex basis-full items-center gap-3 text-sm text-[#5c5c5c]">
+        <div className="flex basis-full items-center gap-3 self-end pb-1.5 text-sm text-[#5c5c5c] sm:pb-0">
           <span aria-live="polite">
             {shown.length ? '' : 'No teams match. '}Showing {shown.length} of {ONE_SEED_TEAMS.length}
           </span>
