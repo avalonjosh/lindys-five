@@ -138,7 +138,21 @@ function rootFor(s: State, games: PPGame[]) {
     const lo = Math.min(pH, pA);
     out.push({ g, good, bad: good === games[g].h ? games[g].a : games[g].h, diff: hi - lo, ratio: lo > 0 ? hi / lo : Infinity });
   }
-  return { list: any < 30 ? [] : out.filter((x) => x.diff > 0).sort((a, b) => b.diff - a.diff).slice(0, 8), any };
+  const all = any < 30 ? [] : out.filter((x) => x.diff > 0).sort((a, b) => b.diff - a.diff);
+  return { list: all.slice(0, 8), all, any };
+}
+
+/** How many games each week's group shows, and how much a game has to matter to make it. */
+const WEEK_GAMES = 3;
+const WEEK_MIN_RATIO = 1.05;
+
+/** The games that matter most in each remaining week, in week order. */
+function byWeek(all: RootGame[], games: PPGame[]) {
+  const weeks = [...new Set(games.map((g) => g.wk))].sort((a, b) => a - b);
+  return weeks.map((wk) => ({
+    wk,
+    list: all.filter((x) => games[x.g].wk === wk && x.ratio >= WEEK_MIN_RATIO).slice(0, WEEK_GAMES),
+  }));
 }
 
 const fmtRatio = (x: RootGame) => (x.ratio === Infinity ? 'Must happen' : x.ratio >= 10 ? '10x+ likelier' : `${x.ratio.toFixed(1)}x likelier`);
@@ -634,38 +648,49 @@ export default function PerfectPath({
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <b className="text-sm">Regular season games to root for</b>
-              <ol>
-                {calc?.rf.list.length ? (
-                  calc.rf.list.map((x, n) => {
-                    const g = games[x.g];
-                    return (
-                      <li key={x.g} className="grid grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-2 border-t border-[#e4e4e2] py-2 text-sm">
-                        <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-[#f0f0ee] text-xs font-bold">{n + 1}</span>
-                        <span>
-                          <b>Root for {T[x.good].ab}</b> over {T[x.bad].ab}
-                          <span className="block text-xs text-[#5c5c5c]">
-                            Week {g.wk}: {T[g.a].ab} at {T[g.h].ab}
-                            {x.bad === F ? `. A ${nm} loss helps this branch` : ''}
-                          </span>
-                        </span>
-                        <span className="whitespace-nowrap text-[13px] font-bold" style={{ color: GOOD }}>
-                          {fmtRatio(x)}
-                        </span>
-                      </li>
-                    );
-                  })
-                ) : (
-                  <li className="border-t border-[#e4e4e2] py-2 text-sm text-[#5c5c5c]">
-                    {!calc
-                      ? 'Working out the odds'
-                      : !games.length
-                        ? 'The regular season is over.'
-                        : calc.rf.any < 30
-                          ? 'Too few simulated seasons match this exact path to rank games. Loosen a pick to see them.'
-                          : 'No games swing this path in our sims.'}
-                  </li>
-                )}
-              </ol>
+              {calc?.rf.all.length ? (
+                byWeek(calc.rf.all, games).map((w) => (
+                  <div key={w.wk} className="mt-2">
+                    <h4 className="rounded-md bg-[#f0f0ee] px-2 py-1 text-xs font-bold uppercase tracking-wide text-[#5c5c5c]">Week {w.wk}</h4>
+                    {w.list.length ? (
+                      <ul>
+                        {w.list.map((x, n) => {
+                          const g = games[x.g];
+                          return (
+                            <li
+                              key={x.g}
+                              className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-2 py-1.5 text-sm ${n ? 'border-t border-[#e4e4e2]' : ''}`}
+                            >
+                              <span>
+                                <b>Root for {T[x.good].ab}</b> over {T[x.bad].ab}
+                                <span className="block text-xs text-[#5c5c5c]">
+                                  {T[g.a].ab} at {T[g.h].ab}
+                                  {x.bad === F ? `. A ${nm} loss helps this branch` : ''}
+                                </span>
+                              </span>
+                              <span className="whitespace-nowrap text-[13px] font-bold" style={{ color: GOOD }}>
+                                {fmtRatio(x)}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    ) : (
+                      <p className="px-2 py-1.5 text-xs text-[#5c5c5c]">No game this week moves this path much.</p>
+                    )}
+                  </div>
+                ))
+              ) : (
+                <p className="border-t border-[#e4e4e2] py-2 text-sm text-[#5c5c5c]">
+                  {!calc
+                    ? 'Working out the odds'
+                    : !games.length
+                      ? 'The regular season is over.'
+                      : calc.rf.any < 30
+                        ? 'Too few simulated seasons match this exact path to rank games. Loosen a pick to see them.'
+                        : 'No games swing this path in our sims.'}
+                </p>
+              )}
             </div>
             <div>
               <b className="text-sm">Playoff results needed</b>
