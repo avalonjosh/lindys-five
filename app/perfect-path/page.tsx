@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: URL },
   openGraph: { title, description, type: 'website', url: URL, siteName: "Lindy's Five" },
-  twitter: { card: 'summary', title, description },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 export default async function PerfectPathPage() {
