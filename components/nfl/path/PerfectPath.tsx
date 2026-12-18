@@ -458,7 +458,7 @@ export default function PerfectPath({
       </div>
 
       <div className="my-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:my-5">
-        <div role="group" aria-label="Fill the bracket" className="flex flex-wrap justify-center gap-1">
+        <div role="group" aria-label="Fill the bracket" className="inline-flex max-w-full">
           {(
             [
               ['dvoa', 'DVOA', () => fill('dvoa', (x) => dv(x.i) * 100 + T[x.i].rating / 1000, 0.01)],
@@ -472,14 +472,14 @@ export default function PerfectPath({
               aria-pressed={mode === k}
               disabled={busy}
               onClick={run}
-              className="inline-flex min-h-8 items-center justify-center gap-1 whitespace-nowrap rounded-md border px-1 py-1 text-xs text-[#1c1c1c] sm:gap-1.5 sm:px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1c1c] disabled:opacity-50"
+              className="relative -ml-px inline-flex min-h-8 items-center justify-center whitespace-nowrap border px-2.5 py-1 text-xs text-[#1c1c1c] first:ml-0 first:rounded-l-md last:rounded-r-md sm:px-3 focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1c1c] disabled:opacity-50"
               style={{
                 background: mode === k ? '#ececea' : '#ffffff',
                 borderColor: mode === k ? '#5c5c58' : '#d6d6d3',
                 fontWeight: mode === k ? 600 : 500,
+                zIndex: mode === k ? 10 : undefined,
               }}
             >
-              <i className="h-2 w-2 rounded-full bg-[#5c5c58]" />
               {label}
             </button>
           ))}
