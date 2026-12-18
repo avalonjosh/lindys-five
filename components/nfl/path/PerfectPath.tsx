@@ -13,8 +13,8 @@ const STORE = 'perfectpath';
 const NO_PICKS = [-1, -1, -1, -1];
 /** A seed branch is only offered when the team has at least this chance of it. */
 const BRANCH_MIN = 0.01;
-/** A newly chosen team opens on the wild card branch when its 1 seed chance is below this. */
-const ONE_SEED_DEFAULT_MIN = 0.1;
+/** A newly chosen team opens on the wild card branch when its 1 seed chance is this or less. */
+const ONE_SEED_DEFAULT_MAX = 0.25;
 
 /** Whether a branch (1 = 1 seed, 0 = wild card weekend) is offered. The likelier branch always stays open. */
 function branchOpen(br: [number, number], b: number) {
@@ -254,7 +254,7 @@ export default function PerfectPath({
     let p = picks;
     if (autoBranch.current) {
       autoBranch.current = false;
-      if (br[0] < ONE_SEED_DEFAULT_MIN && branchOpen(br, 0)) b = 0;
+      if (br[0] <= ONE_SEED_DEFAULT_MAX && branchOpen(br, 0)) b = 0;
     }
     if (!branchOpen(br, b)) {
       b = branchOpen(br, 1) ? 1 : 0;
