@@ -713,9 +713,6 @@ export default function PerfectPath({
           </span>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
-          <span className="inline-flex items-center rounded-full border bg-white px-2.5 py-1 text-[13px]" style={{ borderColor: mix(tc, 18) }}>
-            {brTxt}
-          </span>
           {rounds.map((r) => {
             const o = picks[r] >= 0 ? T[picks[r]] : null;
             return (
