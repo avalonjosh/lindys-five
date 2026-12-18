@@ -35,6 +35,9 @@ export interface OneSeedTeam {
   /** Record in games decided by 8 points or fewer. */
   closeGames: string;
   /** From the last game the starting QB played most of to the first playoff game. */
+  /** Days from the team's game in the week it clinched the 1 seed to its first playoff game. */
+  clinchToPlayoff: { days: number; from: string };
+  /** Days from the last game the starting QB played most of to the first playoff game. */
   daysOff: { days: number; from: string; to: string };
 }
 
@@ -74,6 +77,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 8,
     luck: 4.8,
     closeGames: '11-0',
+    clinchToPlayoff: { days: 24, from: 'Dec 25' },
     daysOff: { days: 24, from: 'Dec 25', to: 'Jan 18' },
   },
   {
@@ -95,6 +99,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 2,
     luck: -1,
     closeGames: '1-3',
+    clinchToPlayoff: { days: 20, from: 'Dec 31' },
     daysOff: { days: 20, from: 'Dec 31', to: 'Jan 20' },
   },
   {
@@ -115,6 +120,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 1,
     luck: -0.3,
     closeGames: '4-4',
+    clinchToPlayoff: { days: 20, from: 'Dec 31' },
     daysOff: { days: 20, from: 'Dec 31', to: 'Jan 20' },
   },
   {
@@ -134,6 +140,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 9,
     luck: 2.6,
     closeGames: '6-3',
+    clinchToPlayoff: { days: 20, from: 'Jan 2' },
     daysOff: { days: 20, from: 'Jan 2', to: 'Jan 22' },
   },
   {
@@ -155,6 +162,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 6,
     luck: 3.5,
     closeGames: '8-1',
+    clinchToPlayoff: { days: 21, from: 'Dec 27' },
     daysOff: { days: 21, from: 'Dec 27', to: 'Jan 17' },
   },
   {
@@ -174,6 +182,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 1,
     luck: 0.9,
     closeGames: '5-1',
+    clinchToPlayoff: { days: 20, from: 'Dec 22' },
     daysOff: { days: 20, from: 'Dec 22', to: 'Jan 11' },
   },
   {
@@ -194,6 +203,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 2,
     luck: 1.8,
     closeGames: '5-2',
+    clinchToPlayoff: { days: 21, from: 'Dec 23' },
     daysOff: { days: 21, from: 'Dec 23', to: 'Jan 13' },
   },
   {
@@ -215,6 +225,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 5,
     luck: 1.2,
     closeGames: '5-2',
+    clinchToPlayoff: { days: 19, from: 'Dec 25' },
     daysOff: { days: 19, from: 'Dec 25', to: 'Jan 13' },
   },
   {
@@ -235,6 +246,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 2,
     luck: 2.1,
     closeGames: '7-2',
+    clinchToPlayoff: { days: 28, from: 'Dec 18' },
     daysOff: { days: 20, from: 'Dec 26', to: 'Jan 15' },
   },
   {
@@ -256,6 +268,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 5,
     luck: 0.5,
     closeGames: '3-2',
+    clinchToPlayoff: { days: 20, from: 'Dec 21' },
     daysOff: { days: 20, from: 'Dec 21', to: 'Jan 10' },
   },
   {
@@ -276,6 +289,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 7,
     luck: 2,
     closeGames: '7-2',
+    clinchToPlayoff: { days: 22, from: 'Dec 22' },
     daysOff: { days: 14, from: 'Dec 30', to: 'Jan 13' },
   },
   {
@@ -295,6 +309,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 2,
     luck: 3.1,
     closeGames: '6-1',
+    clinchToPlayoff: { days: 21, from: 'Dec 25' },
     daysOff: { days: 21, from: 'Dec 25', to: 'Jan 15' },
   },
   {
@@ -314,6 +329,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 1,
     luck: 1.7,
     closeGames: '5-0',
+    clinchToPlayoff: { days: 21, from: 'Dec 26' },
     daysOff: { days: 14, from: 'Jan 2', to: 'Jan 16' },
   },
   {
@@ -335,6 +351,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 6,
     luck: 1.4,
     closeGames: '4-2',
+    clinchToPlayoff: { days: 20, from: 'Dec 27' },
     daysOff: { days: 20, from: 'Dec 27', to: 'Jan 16' },
   },
   {
@@ -358,6 +375,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 8,
     luck: 3.2,
     closeGames: '8-0',
+    clinchToPlayoff: { days: 34, from: 'Dec 13' },
     daysOff: { days: 20, from: 'Dec 27', to: 'Jan 16' },
   },
   {
@@ -377,6 +395,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 2,
     luck: 0.7,
     closeGames: '5-2',
+    clinchToPlayoff: { days: 21, from: 'Dec 21' },
     daysOff: { days: 21, from: 'Dec 21', to: 'Jan 11' },
   },
   {
@@ -396,6 +415,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 5,
     luck: 0.9,
     closeGames: '4-1',
+    clinchToPlayoff: { days: 20, from: 'Dec 21' },
     daysOff: { days: 20, from: 'Dec 21', to: 'Jan 10' },
   },
   {
@@ -418,6 +438,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 1,
     luck: 2.2,
     closeGames: '4-0',
+    clinchToPlayoff: { days: 27, from: 'Dec 16' },
     daysOff: { days: 14, from: 'Dec 29', to: 'Jan 12' },
   },
   {
@@ -437,6 +458,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 4,
     luck: 2,
     closeGames: '4-1',
+    clinchToPlayoff: { days: 22, from: 'Dec 22' },
     daysOff: { days: 14, from: 'Dec 30', to: 'Jan 13' },
   },
   {
@@ -459,6 +481,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 5,
     luck: 0.6,
     closeGames: '4-1',
+    clinchToPlayoff: { days: 28, from: 'Dec 17' },
     daysOff: { days: 21, from: 'Dec 24', to: 'Jan 14' },
   },
   {
@@ -480,6 +503,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 3,
     luck: 0.7,
     closeGames: '6-2',
+    clinchToPlayoff: { days: 21, from: 'Dec 24' },
     daysOff: { days: 21, from: 'Dec 24', to: 'Jan 14' },
   },
   {
@@ -501,6 +525,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 1,
     luck: 1.3,
     closeGames: '5-0',
+    clinchToPlayoff: { days: 35, from: 'Dec 11' },
     daysOff: { days: 28, from: 'Dec 18', to: 'Jan 15' },
   },
   {
@@ -521,6 +546,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 1,
     luck: 3.5,
     closeGames: '6-0',
+    clinchToPlayoff: { days: 20, from: 'Dec 26' },
     daysOff: { days: 20, from: 'Dec 26', to: 'Jan 15' },
   },
   {
@@ -543,6 +569,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 6,
     luck: 1.5,
     closeGames: '4-0',
+    clinchToPlayoff: { days: 28, from: 'Dec 19' },
     daysOff: { days: 28, from: 'Dec 19', to: 'Jan 16' },
   },
   {
@@ -563,6 +590,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 7,
     luck: 0.7,
     closeGames: '5-2',
+    clinchToPlayoff: { days: 21, from: 'Dec 30' },
     daysOff: { days: 21, from: 'Dec 30', to: 'Jan 20' },
   },
   {
@@ -585,6 +613,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 1,
     luck: -0.8,
     closeGames: '0-3',
+    clinchToPlayoff: { days: 28, from: 'Dec 19' },
     daysOff: { days: 14, from: 'Jan 2', to: 'Jan 16' },
   },
   {
@@ -608,6 +637,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 1,
     luck: 1.9,
     closeGames: '5-1',
+    clinchToPlayoff: { days: 34, from: 'Dec 6' },
     daysOff: { days: 13, from: 'Dec 27', to: 'Jan 9' },
   },
   {
@@ -628,6 +658,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 5,
     luck: 1.9,
     closeGames: '3-1',
+    clinchToPlayoff: { days: 21, from: 'Dec 20' },
     daysOff: { days: 15, from: 'Dec 26', to: 'Jan 10' },
   },
   {
@@ -647,6 +678,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 3,
     luck: 0.9,
     closeGames: '7-1',
+    clinchToPlayoff: { days: 21, from: 'Dec 14' },
     daysOff: { days: 14, from: 'Dec 21', to: 'Jan 4' },
   },
   {
@@ -667,6 +699,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 4,
     luck: 1.9,
     closeGames: '5-1',
+    clinchToPlayoff: { days: 19, from: 'Dec 15' },
     daysOff: { days: 19, from: 'Dec 15', to: 'Jan 3' },
   },
   {
@@ -688,6 +721,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 3,
     luck: 1.8,
     closeGames: '6-2',
+    clinchToPlayoff: { days: 34, from: 'Dec 1' },
     daysOff: { days: 20, from: 'Dec 15', to: 'Jan 4' },
   },
   {
@@ -708,6 +742,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 2,
     luck: 1.3,
     closeGames: '5-2',
+    clinchToPlayoff: { days: 20, from: 'Dec 18' },
     daysOff: { days: 20, from: 'Dec 18', to: 'Jan 7' },
   },
   {
@@ -729,6 +764,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 3,
     luck: 0.5,
     closeGames: '3-2',
+    clinchToPlayoff: { days: 21, from: 'Dec 17' },
     daysOff: { days: 21, from: 'Dec 17', to: 'Jan 7' },
   },
   {
@@ -749,6 +785,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 3,
     luck: 1.1,
     closeGames: '6-1',
+    clinchToPlayoff: { days: 21, from: 'Dec 19' },
     daysOff: { days: 21, from: 'Dec 19', to: 'Jan 9' },
   },
   {
@@ -771,6 +808,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 1,
     luck: 0.2,
     closeGames: '5-2',
+    clinchToPlayoff: { days: 27, from: 'Dec 8' },
     daysOff: { days: 13, from: 'Dec 22', to: 'Jan 4' },
   },
   {
@@ -792,6 +830,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 4,
     luck: 1.7,
     closeGames: '5-2',
+    clinchToPlayoff: { days: 21, from: 'Dec 15' },
     daysOff: { days: 28, from: 'Dec 8', to: 'Jan 5' },
   },
   {
@@ -813,6 +852,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 7,
     luck: 2.5,
     closeGames: '8-1',
+    clinchToPlayoff: { days: 26, from: 'Dec 17' },
     daysOff: { days: 26, from: 'Dec 17', to: 'Jan 12' },
   },
   {
@@ -834,6 +874,7 @@ export const ONE_SEED_TEAMS: OneSeedTeam[] = [
     dvoaRank: 6,
     luck: 0.8,
     closeGames: '4-1',
+    clinchToPlayoff: { days: 20, from: 'Dec 23' },
     daysOff: { days: 34, from: 'Dec 9', to: 'Jan 12' },
   },
 ];

@@ -111,9 +111,15 @@ function TeamCard({ t }: { t: OneSeedTeam }) {
         </span>
         <span
           className="rounded-md border border-[#e4e4e2] bg-white px-2 py-0.5"
+          title={`From the team's game in the week it clinched (${t.clinchToPlayoff.from}) to the first playoff game (${t.daysOff.to})`}
+        >
+          Clinch to playoffs: <b>{t.clinchToPlayoff.days}</b> days
+        </span>
+        <span
+          className="rounded-md border border-[#e4e4e2] bg-white px-2 py-0.5"
           title={`From the last game the starting QB played most of (${t.daysOff.from}) to the first playoff game (${t.daysOff.to})`}
         >
-          <b>{t.daysOff.days}</b> days off, {t.daysOff.from} to {t.daysOff.to}
+          QB rest: <b>{t.daysOff.days}</b> days, since {t.daysOff.from}
         </span>
       </div>
 

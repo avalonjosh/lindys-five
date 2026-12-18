@@ -500,7 +500,7 @@ export default function RestingStartersPage() {
             {emptySeasons.length > 0 && (
               <li>No 1 seed in {emptyList} clinched before the final week, so those seasons have no team here.</li>
             )}
-            <li>Days off count from the last regular-season game the starting QB played most of. The 1990 Bills&apos; 34 days reach back to Dec 9 because Jim Kelly was hurt on Dec 15, so their &quot;QB rested throughout&quot; reflects an injury, not rest.</li>
+            <li>Each card shows two counts to the first playoff game. Clinch to playoffs starts at the team&apos;s game in the week it locked the 1 seed. QB rest starts at the last regular-season game the starting QB played most of, so a team that clinched early but kept playing its QB, like the 1998 Broncos, shows a long first number and a short second one. The 1990 Bills&apos; 34 days reach back to Dec 9 because Jim Kelly was hurt on Dec 15, so their &quot;QB rested throughout&quot; reflects an injury, not rest.</li>
           </ul>
           <p className="mt-3 text-sm text-[#5c5c5c]">
             Research and graphic compiled December 2026 from public data. Team logos show each franchise&apos;s current mark. Not
