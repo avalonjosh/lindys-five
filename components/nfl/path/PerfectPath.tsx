@@ -113,36 +113,73 @@ interface RootGame {
   ratio: number;
 }
 
+const ROOT_MIN = 30;
+
+/** Sims on this branch that match the given rounds' picks (rounds without a pick always match). */
+function matchRounds(s: State, k: number, rs: number[]) {
+  if (!inBranch(s, k)) return false;
+  for (const r of rs) if (s.picks[r] >= 0 && s.S.opp[k * 4 + r] !== s.picks[r]) return false;
+  return true;
+}
+
+/**
+ * How much each remaining game moves the chosen path. Uses the simulated seasons that match
+ * every pick when there are enough of them. A rare path falls back to an estimate: the picks
+ * are split into groups (own conference and Super Bowl, then one pick each) and each group's
+ * effect is measured on its own and multiplied together.
+ */
 function rootFor(s: State, games: PPGame[]) {
   const { S } = s;
   const G = games.length;
   const cnt = new Float64Array(G);
-  const sH = new Float64Array(G);
-  const sA = new Float64Array(G);
-  let any = 0;
   for (let k = 0; k < S.N; k++) {
     const base = k * G;
     for (let g = 0; g < G; g++) cnt[g] += S.outc[base + g];
-    if (!matches(s, k, -1)) continue;
-    any++;
-    const w = S.wt[k];
-    for (let g = 0; g < G; g++) {
-      if (S.outc[base + g]) sH[g] += w;
-      else sA[g] += w;
+  }
+  const picked = [0, 1, 2, 3].filter((r) => s.picks[r] >= 0);
+  const plans: number[][][] = [[picked], [picked.filter((r) => r < 3), picked.filter((r) => r === 3)], picked.map((r) => [r])];
+  let any = 0;
+  for (let level = 0; level < plans.length; level++) {
+    const groups = plans[level].filter((x, j) => j === 0 || x.length);
+    if (level && groups.length < 2) continue;
+    // Group 0 carries the win odds; the others are the share of branch seasons with that matchup.
+    const sums = groups.map(() => [new Float64Array(G), new Float64Array(G)]);
+    const brn = [new Float64Array(G), new Float64Array(G)];
+    const n = groups.map(() => 0);
+    for (let k = 0; k < S.N; k++) {
+      if (!inBranch(s, k)) continue;
+      const base = k * G;
+      for (let g = 0; g < G; g++) brn[S.outc[base + g] ? 0 : 1][g]++;
+      for (let j = 0; j < groups.length; j++) {
+        if (!matchRounds(s, k, groups[j])) continue;
+        n[j]++;
+        const w = j === 0 ? S.wt[k] : 1;
+        const pair = sums[j];
+        for (let g = 0; g < G; g++) pair[S.outc[base + g] ? 0 : 1][g] += w;
+      }
     }
+    if (level === 0) any = n[0];
+    if (Math.min(...n) < ROOT_MIN) continue;
+    const out: RootGame[] = [];
+    for (let g = 0; g < G; g++) {
+      if (!cnt[g] || cnt[g] === S.N) continue;
+      const side = (i: number) => {
+        let v = sums[0][i][g] / (i === 0 ? cnt[g] : S.N - cnt[g]);
+        for (let j = 1; j < groups.length; j++) v *= brn[i][g] ? sums[j][i][g] / brn[i][g] : 0;
+        return v;
+      };
+      const pH = side(0);
+      const pA = side(1);
+      const good = pH >= pA ? games[g].h : games[g].a;
+      const hi = Math.max(pH, pA);
+      const lo = Math.min(pH, pA);
+      // An estimate can't prove a game is a must, so a rare path never says "Must happen".
+      out.push({ g, good, bad: good === games[g].h ? games[g].a : games[g].h, diff: hi - lo, ratio: lo > 0 ? hi / lo : level ? 99 : Infinity });
+    }
+    const all = out.filter((x) => x.diff > 0).sort((x, y) => y.diff - x.diff);
+    return { list: all.slice(0, 8), all, any, approx: level > 0, ok: true };
   }
-  const out: RootGame[] = [];
-  for (let g = 0; g < G; g++) {
-    if (!cnt[g] || cnt[g] === S.N) continue;
-    const pH = sH[g] / cnt[g];
-    const pA = sA[g] / (S.N - cnt[g]);
-    const good = pH >= pA ? games[g].h : games[g].a;
-    const hi = Math.max(pH, pA);
-    const lo = Math.min(pH, pA);
-    out.push({ g, good, bad: good === games[g].h ? games[g].a : games[g].h, diff: hi - lo, ratio: lo > 0 ? hi / lo : Infinity });
-  }
-  const all = any < 30 ? [] : out.filter((x) => x.diff > 0).sort((a, b) => b.diff - a.diff);
-  return { list: all.slice(0, 8), all, any };
+  return { list: [] as RootGame[], all: [] as RootGame[], any, approx: false, ok: false };
 }
 
 /** How many games each week's group shows, and how much a game has to matter to make it. */
@@ -732,6 +769,12 @@ export default function PerfectPath({
           <div className="grid grid-cols-1 gap-4">
             <div>
               <b className="text-sm">Regular season games to root for</b>
+              {calc?.rf.approx && (
+                <p className="mt-1 text-xs text-[#5c5c5c]">
+                  Only {calc.rf.any} of our {SIMS.toLocaleString('en-US')} simulated seasons {calc.rf.any === 1 ? 'matches' : 'match'} this exact path, so these games
+                  are estimated from your picks one at a time.
+                </p>
+              )}
               {calc?.rf.all.length ? (
                 <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2 lg:grid-cols-4">
                 {byWeek(calc.rf.all, games).map((w) => (
@@ -772,7 +815,7 @@ export default function PerfectPath({
                     ? 'Working out the odds'
                     : !games.length
                       ? 'The regular season is over.'
-                      : calc.rf.any < 30
+                      : !calc.rf.ok
                         ? 'Too few simulated seasons match this exact path to rank games. Loosen a pick to see them.'
                         : 'No games swing this path in our sims.'}
                 </p>
