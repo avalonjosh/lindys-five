@@ -304,9 +304,8 @@ const sabresRecap: Check = async () => {
   if (!played) return skip('The Sabres did not play yesterday');
   const sends = await recentSends(1.5);
   const recap = sends.find((s) => s.team === 'sabres' && !/welcome/i.test(s.subject || ''));
-  const posted = await kv.sismember('blog:gamerecap:processed', String(played.id));
-  if (!recap) return fail(`The Sabres played yesterday but no recap email went out${posted ? '' : ', and no recap post was written'}`);
-  return posted ? ok(`Recap post and email ("${recap.subject}") went out`) : warn(`Recap email went out ("${recap.subject}") but no recap post was recorded`);
+  if (!recap) return fail('The Sabres played yesterday but no recap email went out');
+  return ok(`Recap email ("${recap.subject}") went out`);
 };
 
 const deliverability: Check = async () => {
@@ -327,11 +326,9 @@ const deliverability: Check = async () => {
 
 /** Longest gap allowed between runs, in hours (schedule plus slack). */
 const JOB_MAX_AGE_H: Record<string, number> = {
-  'game-recap': 26, 'playoff-game-recap': 26, 'series-recap': 26, 'analytics-cleanup': 26,
+  'analytics-cleanup': 26,
   'email-game-recap': 26, 'email-set-recap': 26, 'email-mlb-game-recap': 26, 'email-mlb-set-recap': 26, 'email-clinch': 26,
-  'set-recap': 170, 'weekly-roundup': 170, 'bills-weekly-roundup': 170, 'bills-game-recap': 170,
   'weekly-digest': 170, 'email-nfl-weekly': 170, 'affiliate-summary': 170,
-  'news-scan': 98, 'bills-news-scan': 98,
 };
 
 const scheduledJobs: Check = async () => {

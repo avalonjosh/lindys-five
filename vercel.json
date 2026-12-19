@@ -3,34 +3,6 @@
   "outputDirectory": ".next",
   "crons": [
     {
-      "path": "/api/cron/weekly-roundup",
-      "schedule": "0 10 * * 1"
-    },
-    {
-      "path": "/api/cron/news-scan",
-      "schedule": "0 10 * * 2,5"
-    },
-    {
-      "path": "/api/cron/game-recap",
-      "schedule": "0 4 * * *"
-    },
-    {
-      "path": "/api/cron/set-recap",
-      "schedule": "0 11 * * 0"
-    },
-    {
-      "path": "/api/cron/bills-news-scan",
-      "schedule": "0 10 * * 2,5"
-    },
-    {
-      "path": "/api/cron/bills-weekly-roundup",
-      "schedule": "0 10 * * 1"
-    },
-    {
-      "path": "/api/cron/bills-game-recap",
-      "schedule": "0 5,10 * * 1"
-    },
-    {
       "path": "/api/cron/analytics-cleanup",
       "schedule": "0 3 * * *"
     },
@@ -41,14 +13,6 @@
     {
       "path": "/api/cron/email-set-recap",
       "schedule": "0 14 * * *"
-    },
-    {
-      "path": "/api/cron/playoff-game-recap",
-      "schedule": "0 4 * * *"
-    },
-    {
-      "path": "/api/cron/series-recap",
-      "schedule": "0 12 * * *"
     },
     {
       "path": "/api/cron/weekly-digest",
