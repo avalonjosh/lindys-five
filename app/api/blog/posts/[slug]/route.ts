@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { kv } from '@vercel/kv';
+import { revalidateBlogPosts } from '@/lib/kv';
 import { jwtVerify } from 'jose';
 import { tweetPublishedPost, type TweetPublishResult } from '@/lib/utils/postToX';
 
@@ -195,6 +196,8 @@ export async function PUT(
       await kv.zadd(`blog:posts:type:${existingPost.type}`, { score: newScore, member: postId });
     }
 
+    revalidateBlogPosts();
+
     // Auto-post to X when a post transitions to published (approval flow)
     let tweet: TweetPublishResult | undefined;
     if (existingPost.status !== 'published' && updatedPost.status === 'published') {
@@ -253,6 +256,8 @@ export async function DELETE(
     // Delete the post and slug mapping
     await kv.del(`blog:post:${postId}`);
     await kv.del(`blog:slug:${slug}`);
+
+    revalidateBlogPosts();
 
     return NextResponse.json({ success: true, message: 'Post deleted' });
   } catch (error) {

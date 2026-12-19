@@ -14,6 +14,7 @@ import { sendGameRecapNewsletter } from '@/lib/email';
 import { generateAndUploadOgImage } from '@/lib/utils/ogImage';
 import { TEAMS } from '@/lib/teamConfig';
 import { withCronHealth } from '@/lib/health/cronRuns';
+import { revalidateBlogPosts } from '@/lib/kv';
 
 const NHL_API_BASE = 'https://api-web.nhle.com/v1';
 
@@ -73,6 +74,7 @@ async function createPost(postData: any) {
   await kv.zadd('blog:posts', { score, member: id });
   await kv.zadd(`blog:posts:${post.team}`, { score, member: id });
   await kv.zadd(`blog:posts:type:${post.type}`, { score, member: id });
+  revalidateBlogPosts();
   await kv.set(`blog:slug:${slug}`, id);
   return post;
 }

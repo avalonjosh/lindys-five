@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { kv } from '@vercel/kv';
+import { revalidateBlogPosts } from '@/lib/kv';
 import { TEAMS } from '@/lib/teamConfig';
 import { getAutoXSettingForPost } from '@/lib/blogSettings';
 
@@ -396,6 +397,7 @@ export async function tweetPublishedPost(
             ? { tweetId: result.tweetId, tweetedAt: now }
             : { error: result.error, lastAttemptAt: now };
           await kv.set(`blog:post:${post.id}`, record);
+          revalidateBlogPosts();
         }
       } catch (recordError) {
         console.error(`Failed to record tweet outcome on post ${post.id}:`, recordError);

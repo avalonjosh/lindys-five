@@ -5,7 +5,7 @@ import { TEAMS } from '@/lib/teamConfig';
 import CardArt from './CardArt';
 
 interface HeroCardProps {
-  post: BlogPost;
+  post: Omit<BlogPost, 'content'>;
 }
 
 const teamColors: Record<string, { primary: string; accent: string }> = {

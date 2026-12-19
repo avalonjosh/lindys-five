@@ -9,6 +9,7 @@ import { tweetPublishedPost } from '@/lib/utils/postToX';
 import { generateAndUploadOgImage } from '@/lib/utils/ogImage';
 import { fetchJsonWithRetry, truncateAtWordBoundary } from '@/lib/fetchWithRetry';
 import { withCronHealth } from '@/lib/health/cronRuns';
+import { revalidateBlogPosts } from '@/lib/kv';
 
 const ESPN_API_BASE = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
 
@@ -111,6 +112,7 @@ async function createPost(postData: any) {
   await kv.zadd('blog:posts', { score, member: id });
   await kv.zadd('blog:posts:bills', { score, member: id });
   await kv.zadd('blog:posts:type:weekly-roundup', { score, member: id });
+  revalidateBlogPosts();
   await kv.set(`blog:slug:${slug}`, id);
   return post;
 }

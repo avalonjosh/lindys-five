@@ -4,7 +4,7 @@ import type { BlogPost } from '@/lib/types';
 
 interface BlogSectionProps {
   title: string;
-  posts: BlogPost[];
+  posts: Omit<BlogPost, 'content'>[];
   viewAllLink: string;
 }
 

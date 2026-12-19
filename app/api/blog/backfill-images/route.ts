@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { kv } from '@vercel/kv';
+import { revalidateBlogPosts } from '@/lib/kv';
 import { verifyAdmin } from '@/lib/adminAuth';
 import { fetchJsonWithRetry } from '@/lib/fetchWithRetry';
 import { generateAndUploadOgImage, type OgImageParams } from '@/lib/utils/ogImage';
@@ -154,6 +155,7 @@ export async function POST(request: NextRequest) {
       if (!dry) {
         const url = await generateAndUploadOgImage(params, `backfill-${post.slug}-${runStamp}`);
         await kv.set(`blog:post:${post.id}`, { ...post, ogImage: url });
+        revalidateBlogPosts();
       }
       results.push({ slug: post.slug, type: post.type, template, ok: true });
     } catch (error) {

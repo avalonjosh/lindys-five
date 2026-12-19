@@ -4,11 +4,11 @@ export const maxDuration = 300;
 import { NextRequest, NextResponse } from 'next/server';
 import { kv } from '@vercel/kv';
 import { getAllSubscribers, sendWeeklyDigest, renderWeeklyDigestEmail, type WeeklyDigestContent, type DigestRace } from '@/lib/email';
-import { getPublishedPosts } from '@/lib/kv';
+import { getPublishedPosts, type BlogPostSummary } from '@/lib/kv';
 import { fetchMLBStandings } from '@/lib/services/mlbApi';
 import { fetchNhlStandingsServer } from '@/lib/services/standingsFetch';
 import { NHL_TEAMS, MLB_TEAMS, NFL_TEAMS } from '@/lib/teamConfig';
-import type { BlogPost, NewsletterSubscriber } from '@/lib/types';
+import type { NewsletterSubscriber } from '@/lib/types';
 import { wantsEmail } from '@/lib/types';
 import { withCronHealth } from '@/lib/health/cronRuns';
 
@@ -99,7 +99,7 @@ async function buildNHLRace(): Promise<DigestRace | null> {
 interface DigestPool {
   races: DigestRace[];
   /** Latest posts per team slug (only teams that have a blog). */
-  postsByTeam: Map<string, BlogPost[]>;
+  postsByTeam: Map<string, BlogPostSummary[]>;
 }
 
 type Sport = 'nhl' | 'mlb' | 'nfl';
@@ -113,10 +113,10 @@ async function buildPool(teamSlugs: Iterable<string>): Promise<DigestPool> {
   const [mlbRace, nhlRace] = await Promise.all([buildMLBRace().catch(() => null), buildNHLRace().catch(() => null)]);
   const races = [nhlRace, mlbRace].filter((r): r is DigestRace => r !== null);
 
-  const postsByTeam = new Map<string, BlogPost[]>();
+  const postsByTeam = new Map<string, BlogPostSummary[]>();
   await Promise.all(
     [...new Set(teamSlugs)].map(async (team) => {
-      const posts = await getPublishedPosts(team).catch(() => [] as BlogPost[]);
+      const posts = await getPublishedPosts(team).catch(() => [] as BlogPostSummary[]);
       if (posts.length) postsByTeam.set(team, posts.slice(0, 3));
     })
   );

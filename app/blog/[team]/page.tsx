@@ -3,9 +3,9 @@ import SiteFooter from '@/components/SiteFooter';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { getPublishedPosts } from '@/lib/kv';
+import { getPublishedPosts, type BlogPostSummary } from '@/lib/kv';
 import Pagination, { POSTS_PER_PAGE } from '@/components/blog/Pagination';
-import type { BlogPost, PostType } from '@/lib/types';
+import type { PostType } from '@/lib/types';
 import BlogNav from '@/components/blog/BlogNav';
 import PostCard from '@/components/blog/PostCard';
 import HeroCard from '@/components/blog/HeroCard';
@@ -94,10 +94,10 @@ export default async function TeamBlogPage({
   const pagePosts = posts.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
 
   // Group posts for sectioned layout
-  let heroPost: BlogPost | null = null;
-  let newsPosts: BlogPost[] = [];
-  let gameRecapPosts: BlogPost[] = [];
-  let setRecapPosts: BlogPost[] = [];
+  let heroPost: BlogPostSummary | null = null;
+  let newsPosts: BlogPostSummary[] = [];
+  let gameRecapPosts: BlogPostSummary[] = [];
+  let setRecapPosts: BlogPostSummary[] = [];
 
   if (!typeFilter && posts.length > 0) {
     const pinnedPost = posts.find(p => p.pinned);

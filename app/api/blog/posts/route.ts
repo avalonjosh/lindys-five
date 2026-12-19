@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { kv } from '@vercel/kv';
 import { jwtVerify } from 'jose';
 import { truncateAtWordBoundary } from '@/lib/fetchWithRetry';
-import { getPostsByIds } from '@/lib/kv';
+import { getGameRecapSlugs, getPostsByIds, revalidateBlogPosts } from '@/lib/kv';
 import { TEAMS } from '@/lib/teamConfig';
 import { tweetPublishedPost, type TweetPublishResult } from '@/lib/utils/postToX';
 
@@ -85,16 +85,12 @@ export async function GET(request: NextRequest) {
 
     // Lightweight lookup mode for game recap → slug mapping
     if (lookup === 'game-recap' && team) {
-      const postIds = (await kv.zrange(`blog:posts:${team}`, 0, -1) || []) as string[];
-      const recaps: Record<string, string> = {};
+      const recaps = await getGameRecapSlugs(team);
 
-      for (const post of (await getPostsByIds(postIds)) as any[]) {
-        if (post && post.type === 'game-recap' && post.status === 'published' && post.gameId) {
-          recaps[post.gameId] = post.slug;
-        }
-      }
-
-      return NextResponse.json({ recaps });
+      return NextResponse.json(
+        { recaps },
+        { headers: { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=3600' } }
+      );
     }
 
     // Get all post IDs (sorted by publish date, newest first)
@@ -264,6 +260,8 @@ export async function POST(request: NextRequest) {
 
     // Create slug -> id mapping for lookups
     await kv.set(`blog:slug:${slug}`, id);
+
+    revalidateBlogPosts();
 
     // Auto-post to X when created directly as published
     let tweet: TweetPublishResult | undefined;

@@ -10,6 +10,7 @@ import { generateAndUploadOgImage } from '@/lib/utils/ogImage';
 import { fetchJsonWithRetry, truncateAtWordBoundary } from '@/lib/fetchWithRetry';
 import { quickFactCheck } from '@/lib/factCheck';
 import { withCronHealth } from '@/lib/health/cronRuns';
+import { revalidateBlogPosts } from '@/lib/kv';
 
 const ESPN_API_BASE = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
 const BILLS_TEAM_ID = 2; // Buffalo Bills ESPN team ID
@@ -300,6 +301,7 @@ async function createPost(postData: any) {
   await kv.zadd('blog:posts', { score, member: id });
   await kv.zadd('blog:posts:bills', { score, member: id });
   await kv.zadd('blog:posts:type:game-recap', { score, member: id });
+  revalidateBlogPosts();
   await kv.set(`blog:slug:${slug}`, id);
 
   return post;
