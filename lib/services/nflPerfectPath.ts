@@ -42,7 +42,7 @@ async function fetchEliminated(season: number): Promise<Set<string> | null> {
 export async function loadPerfectPath(season: number): Promise<PerfectPathData | null> {
   let all;
   try {
-    all = await fetchNFLSeasonGames(season);
+    all = await fetchNFLSeasonGames(season, 60 * 1000);
   } catch {
     return null;
   }

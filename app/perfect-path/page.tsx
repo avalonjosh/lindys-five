@@ -6,7 +6,7 @@ import { nflSeasonYear } from '@/lib/services/nflApi';
 import { loadPerfectPath, PP_ALIVE_SIMS } from '@/lib/services/nflPerfectPath';
 import { NFL_DVOA, NFL_DVOA_READ, NFL_DVOA_SEASON, NFL_DVOA_THROUGH } from '@/lib/data/nflDvoa';
 
-export const revalidate = 1800;
+export const revalidate = 300;
 
 const BASE = 'https://www.lindysfive.com';
 const URL = `${BASE}/perfect-path`;
