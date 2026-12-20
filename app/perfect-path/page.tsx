@@ -79,19 +79,18 @@ export default async function PerfectPathPage() {
                 simulated seasons.
               </p>
               <p>
-                Each game&apos;s odds come from a simple team rating: points scored minus points allowed per game, shrunk a third of the way toward
-                average, plus 1.5 points for home field. The fill buttons fill the bracket round by round. &quot;DVOA&quot; and &quot;Point
-                Differential&quot; pick the weakest team by that rating with at least a 1% chance of being there, given the earlier picks. &quot;Most
-                Likely&quot; picks the most likely opponent each round. Press a selected button again to clear its picks. A seed branch is only
-                offered when the team has at least a 1% chance of it.{' '}
                 {dvoaCurrent
-                  ? `DVOA is FTN's Total DVOA through ${NFL_DVOA_THROUGH}, read ${NFL_DVOA_READ}; it's only used for that button, and the game odds still come from point differential.`
-                  : "This season's DVOA isn't loaded yet, so the DVOA button falls back to point differential."}
+                  ? `Each game's odds come from team quality: FTN's Total DVOA through ${NFL_DVOA_THROUGH} (read ${NFL_DVOA_READ}), where 5 DVOA points count as about 1 point on the scoreboard, plus 1.5 points for home field.`
+                  : "Each game's odds come from a simple team rating: points scored minus points allowed per game, shrunk a third of the way toward average, plus 1.5 points for home field. This season's DVOA isn't loaded yet, so the DVOA button falls back to point differential."}{' '}
+                The fill buttons fill the bracket round by round. &quot;DVOA&quot; and &quot;Point Differential&quot; pick the weakest team by
+                that measure with at least a 1% chance of being there, given the earlier picks. &quot;Most Likely&quot; picks the most likely
+                opponent each round. Press a selected button again to clear its picks. A seed branch is only offered when the team has at least a
+                1% chance of it.
               </p>
               <p>
                 Tiebreakers are approximate: win percentage, then division record (for division titles), then conference record, then a coin flip
                 weighted slightly toward the better team. Head to head and strength of victory aren&apos;t modeled, so treat close races as
-                estimates. These odds use a simpler rating than the{' '}
+                estimates. These odds use a different rating than the{' '}
                 <Link href="/nfl/playoff-odds" className="font-semibold underline" style={{ color: '#1a7f3c' }}>
                   NFL playoff odds
                 </Link>{' '}

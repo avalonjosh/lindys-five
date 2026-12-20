@@ -549,8 +549,8 @@ export default function PerfectPath({
         <div role="group" aria-label="Fill the bracket" className="inline-flex max-w-full">
           {(
             [
-              ['dvoa', 'DVOA', () => fill('dvoa', (x) => dv(x.i) * 100 + T[x.i].rating / 1000, 0.01)],
-              ['pd', 'Point Differential', () => fill('pd', (x) => T[x.i].rating * 100 + dv(x.i) / 1000, 0.01)],
+              ['dvoa', 'DVOA', () => fill('dvoa', (x) => dv(x.i) * 100 + T[x.i].pd / 1000, 0.01)],
+              ['pd', 'Point Differential', () => fill('pd', (x) => T[x.i].pd * 100 + dv(x.i) / 1000, 0.01)],
               ['like', 'Most Likely', () => fill('like', (x) => -x.p, 0)],
             ] as [Mode, string, () => void][]
           ).map(([k, label, run]) => (

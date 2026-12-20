@@ -25,8 +25,10 @@ export interface PPTeam {
   gp: number;
   pf: number;
   pa: number;
-  /** Points per game better than average, shrunk toward zero. */
+  /** Points per game better than average, used for every game's odds: from DVOA when it's loaded, else `pd`. */
   rating: number;
+  /** Point differential per game, shrunk toward zero. */
+  pd: number;
   primary: string;
   secondary: string;
   logo: string;
@@ -63,6 +65,10 @@ export const PP_HFA = 1.5;
 export const PP_SIGMA = 13.5;
 
 export const ppRating = (pf: number, pa: number, gp: number) => (gp ? (PP_SHRINK * (pf - pa)) / gp : 0);
+
+/** Points per game for each point of Total DVOA (%): 5 DVOA points is about 1 point on the scoreboard. */
+export const PP_DVOA_PTS = 0.2;
+export const ppDvoaRating = (dvoa: number) => PP_DVOA_PTS * dvoa;
 
 function phi(x: number): number {
   const t = 1 / (1 + 0.2316419 * Math.abs(x));

@@ -2,7 +2,8 @@ import { fetchWithRetry } from './nhlApi';
 import { fetchNFLSeasonGames } from './nflLeague';
 import { NFL_DIVISION_OF, NFL_CONFERENCE_OF } from '@/lib/utils/nflOdds';
 import { NFL_TEAM_LIST } from '@/lib/teamConfig/nflTeams';
-import { createPerfectPath, ppRating, type PPGame, type PPTeam } from '@/lib/utils/perfectPath';
+import { createPerfectPath, ppDvoaRating, ppRating, type PPGame, type PPTeam } from '@/lib/utils/perfectPath';
+import { NFL_DVOA, NFL_DVOA_SEASON } from '@/lib/data/nflDvoa';
 
 const STANDINGS = 'https://site.api.espn.com/apis/v2/sports/football/nfl/standings';
 /** Test seasons used to decide which teams can still make the playoffs. */
@@ -76,6 +77,8 @@ export async function loadPerfectPath(season: number): Promise<PerfectPathData |
     if (conf) { H.cw += hw; A.cw += 1 - hw; }
   }
 
+  // DVOA drives the game odds only when this season's table covers every team.
+  const useDvoa = NFL_DVOA_SEASON === season && abbrs.every((ab) => NFL_DVOA[ab] != null);
   const teams: PPTeam[] = abbrs.map((ab, i) => {
     const r = rec[i];
     const c = cfg.get(ab);
@@ -94,7 +97,8 @@ export async function loadPerfectPath(season: number): Promise<PerfectPathData |
       gp,
       pf: r.pf,
       pa: r.pa,
-      rating: ppRating(r.pf, r.pa, gp),
+      rating: useDvoa ? ppDvoaRating(NFL_DVOA[ab]) : ppRating(r.pf, r.pa, gp),
+      pd: ppRating(r.pf, r.pa, gp),
       primary: c?.colors.primary ?? '#22252a',
       secondary: c?.colors.secondary ?? '#5c5c5c',
       logo: c?.logo ?? '',
