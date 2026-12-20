@@ -27,7 +27,8 @@ export const metadata: Metadata = {
 export default async function PerfectPathPage() {
   const season = nflSeasonYear();
   const data = await loadPerfectPath(season);
-  const asOf = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric' });
+  const now = new Date();
+  const asOf = `${now.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' })}, ${now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })} ET`;
   const live = data && data.games.length > 0 && data.alive.length > 0;
   const dvoaCurrent = NFL_DVOA_SEASON === season;
 
