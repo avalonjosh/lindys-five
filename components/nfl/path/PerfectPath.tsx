@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PerfectPathData } from '@/lib/services/nflPerfectPath';
 import { ppShareQuery } from '@/lib/utils/perfectPathShare';
-import { createPerfectPath, ppLabel, ppOneIn, ppPct, type PPGame, type PPSim, type PPTeam } from '@/lib/utils/perfectPath';
+import { createPerfectPath, ppDivisionalRoad, ppLabel, ppOneIn, ppPct, type PPGame, type PPSim, type PPTeam } from '@/lib/utils/perfectPath';
 
 const FONT = { fontFamily: 'Bebas Neue, sans-serif' };
 const GOOD = '#1a7f3c';
@@ -355,8 +355,9 @@ export default function PerfectPath({
       });
       return [{ r, avg: sum / c, ms, where: r === 3 ? 'at a neutral site' : home * 2 > c ? 'at home' : 'on the road' }];
     });
-    return { dists, pp, all, rf, po };
-  }, [S, F, branch, picks, games]);
+    const road = picks[1] >= 0 ? ppDivisionalRoad(S, sim.winP, branch === 1, picks[1]).filter((x) => x.share >= 0.1).slice(0, 3) : [];
+    return { dists, pp, all, rf, po, road };
+  }, [S, F, branch, picks, games, sim]);
 
   const busy = !calc;
   const cur = (): State => ({ S: S!, branch, picks });
@@ -847,8 +848,15 @@ export default function PerfectPath({
                           {RN[x.r]}: beat the {o.name} {x.where}
                         </b>
                         <span className="block text-xs text-[#5c5c5c]">
-                          The {nm} win about {pct}% of these games. The {o.name} are usually the {x.ms} seed
-                          {before ? ` and have to win ${before} playoff game${before > 1 ? 's' : ''} to get there` : ''}.
+                          The {nm} win about {pct}% of these games.{' '}
+                          {x.r === 1 && calc.road.length > 0 ? (
+                            `How the ${o.name} get there is broken down below.`
+                          ) : (
+                            <>
+                              The {o.name} are usually the {x.ms} seed
+                              {before ? ` and have to win ${before} playoff game${before > 1 ? 's' : ''} to get there` : ''}.
+                            </>
+                          )}
                         </span>
                       </li>
                     );
@@ -859,6 +867,69 @@ export default function PerfectPath({
                   </li>
                 )}
               </ul>
+              {calc && picks[1] >= 0 && calc.road.length > 0 && (
+                <div className="mt-1 border-t border-[#e4e4e2] pt-3">
+                  <b className="text-sm">
+                    How the {T[picks[1]].name} end up facing the {nm} in the Divisional round
+                  </b>
+                  <p className="mt-0.5 text-xs text-[#5c5c5c]">
+                    The 1 seed plays the lowest seed left after wild card weekend, so it depends on where the {T[picks[1]].name} are seeded and
+                    who wins around them.
+                  </p>
+                  <ul className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                    {calc.road.map((x) => {
+                      const o = T[picks[1]];
+                      return (
+                        <li key={`${x.fSeed}-${x.oSeed}`} className="rounded-lg border border-[#e4e4e2] bg-[#fafaf9] p-3 text-sm">
+                          <b>
+                            {o.name} as the {x.oSeed} seed{branch === 1 ? '' : `, ${nm} as the ${x.fSeed} seed`}
+                          </b>
+                          <span className="block text-xs text-[#5c5c5c]">{ppPct(x.share)} of the ways this matchup happens</span>
+                          {x.games.length ? (
+                            <ul className="mt-2 space-y-1.5 text-xs">
+                              {x.games.map((g) => (
+                                <li key={g.hs} className="flex gap-2">
+                                  <span className="w-9 shrink-0 font-semibold tabular-nums" style={{ color: GOOD }}>
+                                    {ppPct(g.p)}
+                                  </span>
+                                  <span>
+                                    {g.own ? (
+                                      <>
+                                        <b>
+                                          {o.name} win {g.win === g.hs ? 'at home against' : 'on the road at'} the {g.win === g.hs ? g.as : g.hs} seed
+                                        </b>
+                                        <span className="block text-[#5c5c5c]">
+                                          Most often the{' '}
+                                          {g.vs
+                                            .slice(0, 2)
+                                            .map((v) => `${T[v.i].name} (${ppPct(v.share)} of the time, ${o.name} win ${ppPct(v.p)})`)
+                                            .join(' or the ')}
+                                          .
+                                        </span>
+                                      </>
+                                    ) : (
+                                      <b>
+                                        The {g.win} seed beats the {g.win === g.hs ? g.as : g.hs} seed
+                                      </b>
+                                    )}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <span className="mt-2 block text-xs text-[#5c5c5c]">No other wild card result is needed.</span>
+                          )}
+                          <span className="mt-2 block border-t border-[#e4e4e2] pt-2 text-xs text-[#5c5c5c]">
+                            {branch === 1 ? '' : `If the ${nm} win their wild card game: `}
+                            {x.games.length > 1 ? 'All of that together' : 'That'} happens about {ppPct(x.pMatch)} of the time when the seeds fall
+                            this way.
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
         </div>

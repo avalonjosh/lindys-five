@@ -58,6 +58,8 @@ export interface PPSim {
   wt: Float32Array;
   /** Chance the focus team wins each round's game. */
   bwin: Float32Array;
+  /** Team index at seeds 1 to 7 of the focus team's conference, per season. */
+  cs: Int8Array;
 }
 
 export const PP_SHRINK = 0.65;
@@ -149,6 +151,7 @@ export function createPerfectPath(teams: PPTeam[], games: PPGame[]) {
       oppSeed: new Int8Array(N * 4),
       wt: new Float32Array(N),
       bwin: new Float32Array(N * 4),
+      cs: new Int8Array(N * 7),
     };
     const w = new Float64Array(n);
     const dw = new Float64Array(n);
@@ -169,6 +172,7 @@ export function createPerfectPath(teams: PPTeam[], games: PPGame[]) {
       const mine = seedConf(myConf, w, dw, cw, tb);
       const oth = seedConf(other, w, dw, cw, tb);
       const fs = mine.indexOf(F);
+      for (let q = 0; q < 7; q++) out.cs[k * 7 + q] = mine[q];
       out.seed[k] = fs + 1;
       for (let r = 0; r < 4; r++) {
         out.opp[k * 4 + r] = -1;
@@ -263,3 +267,124 @@ export function ppOneIn(p: number): string | null {
 
 export const ppLabel = (p: number) =>
   p >= 0.1 ? 'Realistic' : p >= 0.03 ? 'Plausible' : p >= 0.005 ? 'Long shot' : p >= 0.001 ? 'Big long shot' : 'Miracle run';
+
+export interface PPRoadGame {
+  /** Seeds of the home and away team. */
+  hs: number;
+  as: number;
+  /** Seed that has to win. */
+  win: number;
+  /** Average chance of that result. */
+  p: number;
+  /** True when the picked opponent plays in this game. */
+  own: boolean;
+  /** For the opponent's own game: who they most often face, how often, and their chance to win. */
+  vs: { i: number; share: number; p: number }[];
+}
+
+export interface PPRoad {
+  fSeed: number;
+  oSeed: number;
+  /** Share of all the ways this Divisional matchup comes about. */
+  share: number;
+  /** Chance of the matchup once the seeds fall this way (the focus team winning its own wild card game taken as given). */
+  pMatch: number;
+  games: PPRoadGame[];
+}
+
+const WC_PAIRS = [
+  [1, 6],
+  [2, 5],
+  [3, 4],
+];
+
+/**
+ * How focus team F ends up facing team O in the Divisional round: for each
+ * way the two can be seeded, which wild card results it takes and how likely
+ * each is. `oneSeed` picks the focus team's seed branch.
+ */
+export function ppDivisionalRoad(S: PPSim, winP: (h: number, a: number, neutral: boolean) => number, oneSeed: boolean, O: number): PPRoad[] {
+  type Acc = { n: number; pm: number; need: number[]; gp: number[]; vs: Map<number, { c: number; p: number }> };
+  const acc = new Map<number, Acc>();
+  const ph = [0, 0, 0];
+  for (let k = 0; k < S.N; k++) {
+    const fs = S.seed[k] - 1;
+    if (fs < 0 || (oneSeed ? fs !== 0 : fs === 0)) continue;
+    let os = -1;
+    for (let q = 0; q < 7; q++) if (S.cs[k * 7 + q] === O) os = q;
+    if (os < 0 || os === fs) continue;
+    for (let g = 0; g < 3; g++) {
+      const [h, a] = WC_PAIRS[g];
+      ph[g] = h === fs ? 1 : a === fs ? 0 : winP(S.cs[k * 7 + h], S.cs[k * 7 + a], false);
+    }
+    let pm = 0;
+    const homeAndMatch = [0, 0, 0];
+    for (let m = 0; m < 8; m++) {
+      let pr = 1;
+      const wn: number[] = [];
+      for (let g = 0; g < 3; g++) {
+        const hw = (m >> g) & 1;
+        pr *= hw ? ph[g] : 1 - ph[g];
+        wn.push(hw ? WC_PAIRS[g][0] : WC_PAIRS[g][1]);
+      }
+      if (!pr) continue;
+      wn.sort((x, y) => x - y);
+      const pairs = [
+        [0, wn[2]],
+        [wn[0], wn[1]],
+      ];
+      if (!pairs.some((x) => (x[0] === fs && x[1] === os) || (x[0] === os && x[1] === fs))) continue;
+      pm += pr;
+      for (let g = 0; g < 3; g++) if ((m >> g) & 1) homeAndMatch[g] += pr;
+    }
+    if (!pm) continue;
+    const key = fs * 8 + os;
+    let a = acc.get(key);
+    if (!a) acc.set(key, (a = { n: 0, pm: 0, need: [0, 0, 0], gp: [0, 0, 0], vs: new Map() }));
+    a.n++;
+    a.pm += pm;
+    for (let g = 0; g < 3; g++) {
+      const [h, aw] = WC_PAIRS[g];
+      if (h === fs || aw === fs) continue;
+      const f = homeAndMatch[g] / pm;
+      const need = f > 0.999 ? 1 : f < 0.001 ? 2 : 0;
+      a.need[g] = need;
+      if (need) a.gp[g] += need === 1 ? ph[g] : 1 - ph[g];
+      if ((h === os || aw === os) && need) {
+        const opp = S.cs[k * 7 + (h === os ? aw : h)];
+        const v = a.vs.get(opp) || { c: 0, p: 0 };
+        v.c++;
+        v.p += need === 1 ? ph[g] : 1 - ph[g];
+        a.vs.set(opp, v);
+      }
+    }
+  }
+  let tot = 0;
+  acc.forEach((a) => (tot += a.pm));
+  return [...acc]
+    .map(([key, a]) => {
+      const os = key % 8;
+      const games: PPRoadGame[] = [];
+      for (let g = 0; g < 3; g++) {
+        if (!a.need[g]) continue;
+        const [h, aw] = WC_PAIRS[g];
+        const own = h === os || aw === os;
+        games.push({
+          hs: h + 1,
+          as: aw + 1,
+          win: (a.need[g] === 1 ? h : aw) + 1,
+          p: a.gp[g] / a.n,
+          own,
+          vs: own
+            ? [...a.vs]
+                .map(([i, v]) => ({ i, share: v.c / a.n, p: v.p / v.c }))
+                .sort((x, y) => y.share - x.share)
+                .slice(0, 3)
+            : [],
+        });
+      }
+      games.sort((x, y) => Number(y.own) - Number(x.own));
+      return { fSeed: Math.floor(key / 8) + 1, oSeed: os + 1, share: a.pm / tot, pMatch: a.pm / a.n, games };
+    })
+    .sort((x, y) => y.share - x.share);
+}
