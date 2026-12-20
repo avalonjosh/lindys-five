@@ -3,7 +3,7 @@ import { fetchNFLSeasonGames } from './nflLeague';
 import { NFL_DIVISION_OF, NFL_CONFERENCE_OF } from '@/lib/utils/nflOdds';
 import { NFL_TEAM_LIST } from '@/lib/teamConfig/nflTeams';
 import { createPerfectPath, ppDvoaRating, ppRating, type PPGame, type PPTeam } from '@/lib/utils/perfectPath';
-import { NFL_DVOA, NFL_DVOA_SEASON } from '@/lib/data/nflDvoa';
+import { NFL_DVOA, nflDvoaFresh } from '@/lib/data/nflDvoa';
 
 const STANDINGS = 'https://site.api.espn.com/apis/v2/sports/football/nfl/standings';
 /** Test seasons used to decide which teams can still make the playoffs. */
@@ -11,6 +11,8 @@ export const PP_ALIVE_SIMS = 100000;
 
 export interface PerfectPathData {
   season: number;
+  /** True when DVOA (not point differential) is deciding the simulated games. */
+  dvoaOdds: boolean;
   teams: PPTeam[];
   games: PPGame[];
   /** Team indexes still in the race, in no particular order. */
@@ -77,8 +79,8 @@ export async function loadPerfectPath(season: number): Promise<PerfectPathData |
     if (conf) { H.cw += hw; A.cw += 1 - hw; }
   }
 
-  // DVOA drives the game odds only when this season's table covers every team.
-  const useDvoa = NFL_DVOA_SEASON === season && abbrs.every((ab) => NFL_DVOA[ab] != null);
+  // DVOA drives the game odds only when this season's table is recent and covers every team.
+  const useDvoa = nflDvoaFresh(season) && abbrs.every((ab) => NFL_DVOA[ab] != null);
   const teams: PPTeam[] = abbrs.map((ab, i) => {
     const r = rec[i];
     const c = cfg.get(ab);
@@ -110,5 +112,5 @@ export async function loadPerfectPath(season: number): Promise<PerfectPathData |
   const odds = createPerfectPath(teams, games).playoffOdds(PP_ALIVE_SIMS, 7 + finalGames);
   const alive = teams.map((_, i) => i).filter((i) => odds[i] > 0 && !out?.has(teams[i].ab));
 
-  return { season, teams, games, alive, finalGames, espnFlags: out != null };
+  return { season, teams, games, alive, finalGames, espnFlags: out != null, dvoaOdds: useDvoa };
 }

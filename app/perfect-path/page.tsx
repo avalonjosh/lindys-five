@@ -79,9 +79,9 @@ export default async function PerfectPathPage() {
                 simulated seasons.
               </p>
               <p>
-                {dvoaCurrent
+                {data?.dvoaOdds
                   ? `Each game's odds come from team quality: FTN's Total DVOA through ${NFL_DVOA_THROUGH} (read ${NFL_DVOA_READ}), where 5 DVOA points count as about 1 point on the scoreboard, plus 1.5 points for home field.`
-                  : "Each game's odds come from a simple team rating: points scored minus points allowed per game, shrunk a third of the way toward average, plus 1.5 points for home field. This season's DVOA isn't loaded yet, so the DVOA button falls back to point differential."}{' '}
+                  : `Each game's odds come from a simple team rating: points scored minus points allowed per game, shrunk a third of the way toward average, plus 1.5 points for home field. ${dvoaCurrent ? `The DVOA table (through ${NFL_DVOA_THROUGH}, read ${NFL_DVOA_READ}) is too old to set the odds right now, so it's only used for the DVOA button.` : "This season's DVOA isn't loaded yet, so the DVOA button falls back to point differential."}`}{' '}
                 The fill buttons fill the bracket round by round. &quot;DVOA&quot; and &quot;Point Differential&quot; pick the weakest team by
                 that measure with at least a 1% chance of being there, given the earlier picks. &quot;Most Likely&quot; picks the most likely
                 opponent each round. Press a selected button again to clear its picks. A seed branch is only offered when the team has at least a

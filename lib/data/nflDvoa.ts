@@ -1,12 +1,23 @@
 /**
- * FTN Total DVOA (%) for all 32 teams, used only by the Perfect Path "DVOA"
- * fill button. Read by hand from FTN's weekly ratings table
- * (https://ftnfantasy.com/category/weekly-dvoa-ratings), so update the values
- * and the two "as of" fields together.
+ * FTN Total DVOA (%) for all 32 teams. Perfect Path uses it for every game's
+ * odds and for the "DVOA" fill button. Read by hand from FTN's weekly ratings
+ * table (https://ftnfantasy.com/category/weekly-dvoa-ratings), so update the
+ * values and the three "as of" fields together.
  */
 export const NFL_DVOA_SEASON = 2026;
 export const NFL_DVOA_THROUGH = 'Week 14';
 export const NFL_DVOA_READ = 'Dec 18, 2026';
+/** Same day as NFL_DVOA_READ, as YYYY-MM-DD. */
+export const NFL_DVOA_READ_ISO = '2026-12-18';
+/** Older than this and the game odds go back to point differential. */
+export const NFL_DVOA_MAX_AGE_DAYS = 10;
+
+/** True when the table is this season's and was read recently enough to drive the odds. */
+export function nflDvoaFresh(season: number, now: Date = new Date()): boolean {
+  if (NFL_DVOA_SEASON !== season) return false;
+  const age = (now.getTime() - Date.parse(`${NFL_DVOA_READ_ISO}T12:00:00-05:00`)) / 86_400_000;
+  return age <= NFL_DVOA_MAX_AGE_DAYS;
+}
 
 export const NFL_DVOA: Record<string, number> = {
   SF: 41.8,
