@@ -1149,7 +1149,7 @@ const getGameStatusDisplay = (game: NHLGame, teamAbbrev: string): { text: string
     };
   }
 
-  if (game.gameState === 'FINAL' || game.gameState === 'OFF') {
+  if (game.gameState === 'FINAL' || game.gameState === 'OFF' || game.gameState === 'OVER') {
     const periodType = game.gameOutcome?.lastPeriodType;
     const suffix = periodType === 'OT' ? '/OT' : periodType === 'SO' ? '/SO' : '';
     return {

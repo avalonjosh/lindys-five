@@ -215,7 +215,7 @@ export async function fetchSabresSchedule(season: string = getCurrentNHLSeason()
       let outcome: 'W' | 'OTL' | 'L' | 'PENDING' = 'PENDING';
       let points = 0;
 
-      if (game.gameState === 'FINAL' || game.gameState === 'OFF') {
+      if (game.gameState === 'FINAL' || game.gameState === 'OFF' || game.gameState === 'OVER') {
         const teamWon = myTeam.score > opponentTeam.score;
         const wentToOvertime = game.gameOutcome?.lastPeriodType === 'OT' ||
                                game.gameOutcome?.lastPeriodType === 'SO';
@@ -620,7 +620,7 @@ export async function fetchScoresByDate(date: string): Promise<NHLGame[]> {
       (game: NHLGame) => (game.gameState === 'LIVE' || game.gameState === 'CRIT') && game.id
     );
     const finishedGames = regularSeasonGames.filter(
-      (game: NHLGame) => (game.gameState === 'FINAL' || game.gameState === 'OFF') && game.id
+      (game: NHLGame) => (game.gameState === 'FINAL' || game.gameState === 'OFF' || game.gameState === 'OVER') && game.id
     );
 
     // Fetch boxscore for live and finished games (for SOG)

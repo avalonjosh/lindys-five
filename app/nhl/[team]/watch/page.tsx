@@ -74,7 +74,7 @@ export default async function WatchPage({ params }: { params: Promise<{ team: st
   const full = `${t.city} ${t.name}`;
   const games = await fetchSeason(t.abbreviation, season);
   const now = Date.now();
-  const upcoming = games.filter((g) => new Date(g.startTimeUTC).getTime() > now - 3 * 60 * 60 * 1000 && g.gameState !== 'OFF' && g.gameState !== 'FINAL');
+  const upcoming = games.filter((g) => new Date(g.startTimeUTC).getTime() > now - 3 * 60 * 60 * 1000 && g.gameState !== 'OFF' && g.gameState !== 'FINAL' && g.gameState !== 'OVER');
 
   // The team's own broadcasts (its side of each game), for the local TV summary.
   const localCounts = new Map<string, number>();

@@ -123,7 +123,7 @@ export default function GameHeader({ boxscore, landing }: GameHeaderProps) {
   linescore.totals = { home: homeTeam.score, away: awayTeam.score };
 
   const isLive = boxscore.gameState === 'LIVE' || boxscore.gameState === 'CRIT';
-  const isFinished = boxscore.gameState === 'FINAL' || boxscore.gameState === 'OFF';
+  const isFinished = boxscore.gameState === 'FINAL' || boxscore.gameState === 'OFF' || boxscore.gameState === 'OVER';
   const isFuture = boxscore.gameState === 'FUT' || boxscore.gameState === 'PRE';
 
   const awaySlug = getTeamSlug(awayTeam.abbrev);

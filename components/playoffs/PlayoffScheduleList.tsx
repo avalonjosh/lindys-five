@@ -68,7 +68,7 @@ function GameRow({ row }: { row: ScheduleRow }) {
 
   const topSeedWins = matchup.topSeedWins;
   const bottomSeedWins = matchup.bottomSeedWins;
-  const isFinal = game.gameState === 'FINAL' || game.gameState === 'OFF';
+  const isFinal = game.gameState === 'FINAL' || game.gameState === 'OFF' || game.gameState === 'OVER';
   const isLive = game.gameState === 'LIVE' || game.gameState === 'CRIT';
   const isTbd = game.gameScheduleState === 'TBD';
 

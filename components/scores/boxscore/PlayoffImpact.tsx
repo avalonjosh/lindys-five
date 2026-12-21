@@ -71,7 +71,7 @@ export default function PlayoffImpact({
 }: PlayoffImpactProps) {
   if (!standings || standings.length === 0) return null;
 
-  const isFinal = gameState === 'FINAL' || gameState === 'OFF';
+  const isFinal = gameState === 'FINAL' || gameState === 'OFF' || gameState === 'OVER';
   const isLive = gameState === 'LIVE' || gameState === 'CRIT';
   const isFuture = gameState === 'FUT' || gameState === 'PRE';
 
@@ -347,7 +347,7 @@ function SeriesImpact({
   gameState: string;
   seriesStatus: { topSeedAbbrev: string; topSeedWins: number; bottomSeedWins: number };
 }) {
-  const isFinal = gameState === 'FINAL' || gameState === 'OFF';
+  const isFinal = gameState === 'FINAL' || gameState === 'OFF' || gameState === 'OVER';
   const homeIsTop = homeTeam.abbrev === seriesStatus.topSeedAbbrev;
   const topStanding = homeIsTop ? homeStanding : awayStanding;
   const bottomStanding = homeIsTop ? awayStanding : homeStanding;

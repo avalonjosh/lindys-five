@@ -20,8 +20,8 @@ import { getFinalStandings } from '@/lib/services/nhlOffseason';
 
 export type SeasonPhase = 'live' | 'complete' | 'preseason';
 
-const FINAL_STATES = new Set(['FINAL', 'OFF']);
-const STARTED_STATES = new Set(['FINAL', 'OFF', 'LIVE', 'CRIT']);
+const FINAL_STATES = new Set(['FINAL', 'OFF', 'OVER']);
+const STARTED_STATES = new Set(['FINAL', 'OFF', 'OVER', 'LIVE', 'CRIT']);
 
 type ScheduleKind = 'live' | 'complete' | 'preseason' | 'none';
 

@@ -28,10 +28,10 @@ export default function SeasonSeries({
   if (!games || games.length === 0) return null;
 
   const completedGames = games.filter(
-    (g) => g.gameState === 'FINAL' || g.gameState === 'OFF'
+    (g) => g.gameState === 'FINAL' || g.gameState === 'OFF' || g.gameState === 'OVER'
   );
   const futureGames = games.filter(
-    (g) => g.gameState !== 'FINAL' && g.gameState !== 'OFF'
+    (g) => g.gameState !== 'FINAL' && g.gameState !== 'OFF' && g.gameState !== 'OVER'
   );
 
   return (

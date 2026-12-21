@@ -68,7 +68,7 @@ const getTvNetworks = (game: NHLGame): string | null => {
 
 // Determine winner for finished games
 const getWinner = (game: NHLGame): 'home' | 'away' | null => {
-  if (game.gameState !== 'FINAL' && game.gameState !== 'OFF') return null;
+  if (game.gameState !== 'FINAL' && game.gameState !== 'OFF' && game.gameState !== 'OVER') return null;
 
   const homeScore = game.homeTeam.score ?? 0;
   const awayScore = game.awayTeam.score ?? 0;
@@ -109,7 +109,7 @@ export default function ScoreCard({ game, favoriteTeamAbbrev, standings }: Score
     game.homeTeam.abbrev === favoriteTeamAbbrev || game.awayTeam.abbrev === favoriteTeamAbbrev
   );
   const isLive = game.gameState === 'LIVE' || game.gameState === 'CRIT';
-  const isFinished = game.gameState === 'FINAL' || game.gameState === 'OFF';
+  const isFinished = game.gameState === 'FINAL' || game.gameState === 'OFF' || game.gameState === 'OVER';
   const isUpcoming = !isLive && !isFinished;
 
   // Get team slugs for logo links

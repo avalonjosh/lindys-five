@@ -39,7 +39,7 @@ async function fetchTodayGamesServer(): Promise<ServerScoreGame[]> {
 }
 
 function gameLine(g: ServerScoreGame): string {
-  if (g.gameState === 'FINAL' || g.gameState === 'OFF') {
+  if (g.gameState === 'FINAL' || g.gameState === 'OFF' || g.gameState === 'OVER') {
     return `${g.awayAbbrev} ${g.awayScore ?? 0}, ${g.homeAbbrev} ${g.homeScore ?? 0} (Final)`;
   }
   if (g.gameState === 'LIVE' || g.gameState === 'CRIT') {

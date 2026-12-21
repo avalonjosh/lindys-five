@@ -25,7 +25,7 @@ export async function fetchTeamScheduleServer(team: TeamConfig, season: string):
     const oppTeam = isHome ? game.awayTeam : game.homeTeam;
     let outcome: GameResult['outcome'] = 'PENDING';
     let points = 0;
-    if (game.gameState === 'FINAL' || game.gameState === 'OFF') {
+    if (game.gameState === 'FINAL' || game.gameState === 'OFF' || game.gameState === 'OVER') {
       const won = myTeam.score > oppTeam.score;
       const ot = game.gameOutcome?.lastPeriodType === 'OT' || game.gameOutcome?.lastPeriodType === 'SO';
       if (won) { outcome = 'W'; points = 2; }

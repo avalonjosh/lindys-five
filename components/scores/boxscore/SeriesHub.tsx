@@ -24,7 +24,7 @@ function formatGameTime(game: SeriesHubGame): string {
 }
 
 function gameStatusLabel(game: SeriesHubGame): string {
-  if (game.gameState === 'FINAL' || game.gameState === 'OFF') {
+  if (game.gameState === 'FINAL' || game.gameState === 'OFF' || game.gameState === 'OVER') {
     const ot = game.gameOutcome?.lastPeriodType;
     const suffix = ot === 'OT' ? '/OT' : ot === 'SO' ? '/SO' : '';
     return `Final${suffix}`;
@@ -124,7 +124,7 @@ export default function SeriesHub({ data, currentGameId }: SeriesHubProps) {
         <div className="space-y-1.5">
           {games.map((g) => {
             const isCurrent = g.id === currentIdNum;
-            const isFinal = g.gameState === 'FINAL' || g.gameState === 'OFF';
+            const isFinal = g.gameState === 'FINAL' || g.gameState === 'OFF' || g.gameState === 'OVER';
             const awayWon = isFinal && (g.awayTeam.score ?? 0) > (g.homeTeam.score ?? 0);
             const homeWon = isFinal && (g.homeTeam.score ?? 0) > (g.awayTeam.score ?? 0);
             const row = (

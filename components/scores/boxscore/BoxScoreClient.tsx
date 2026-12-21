@@ -65,7 +65,7 @@ function computeSeriesWins(
   let homeTeamWins = 0;
   let awayTeamWins = 0;
   for (const g of games) {
-    if (g.gameState !== 'FINAL' && g.gameState !== 'OFF') continue;
+    if (g.gameState !== 'FINAL' && g.gameState !== 'OFF' && g.gameState !== 'OVER') continue;
     if (g.homeTeam.score == null || g.awayTeam.score == null) continue;
     const winnerAbbrev = g.homeTeam.score > g.awayTeam.score ? g.homeTeam.abbrev : g.awayTeam.abbrev;
     if (winnerAbbrev === homeAbbrev) homeTeamWins++;
@@ -250,7 +250,7 @@ export default function BoxScoreClient({ gameId, serverSummary }: BoxScoreClient
   };
 
   const isFinal =
-    boxscore?.gameState === 'FINAL' || boxscore?.gameState === 'OFF';
+    boxscore?.gameState === 'FINAL' || boxscore?.gameState === 'OFF' || boxscore?.gameState === 'OVER';
   const teamNameFor = (abbrev: string) => Object.values(NHL_TEAMS).find((t) => t.abbreviation === abbrev)?.name ?? abbrev;
   const isFuture =
     boxscore?.gameState === 'FUT' || boxscore?.gameState === 'PRE';

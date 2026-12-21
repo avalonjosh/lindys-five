@@ -25,7 +25,7 @@ async function fetchGameSummary(gameId: string): Promise<LandingResponse | null>
 function buildSportsEventLd(gameId: string, g: LandingResponse) {
   const away = `${g.awayTeam.placeName.default} ${g.awayTeam.commonName.default}`.trim();
   const home = `${g.homeTeam.placeName.default} ${g.homeTeam.commonName.default}`.trim();
-  const isFinal = ['FINAL', 'OFF'].includes(g.gameState);
+  const isFinal = ['FINAL', 'OFF', 'OVER'].includes(g.gameState);
   return {
     '@context': 'https://schema.org',
     '@type': 'SportsEvent',

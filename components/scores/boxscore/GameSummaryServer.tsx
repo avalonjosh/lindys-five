@@ -45,7 +45,7 @@ export default function GameSummaryServer({ game }: { game: LandingResponse }) {
   const home = fullName(game.homeTeam);
   const awayTeam = teamFor(game.awayTeam.abbrev);
   const homeTeam = teamFor(game.homeTeam.abbrev);
-  const isFinal = ['FINAL', 'OFF'].includes(game.gameState);
+  const isFinal = ['FINAL', 'OFF', 'OVER'].includes(game.gameState);
   const isFuture = ['FUT', 'PRE'].includes(game.gameState);
   const kind = game.gameType === 1 ? 'preseason game' : game.gameType === 3 ? 'playoff game' : 'game';
 

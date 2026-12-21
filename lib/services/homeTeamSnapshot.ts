@@ -60,7 +60,7 @@ async function preseasonGameToday(abbrev: string): Promise<TeamSnapshot['next']>
     const data = await res.json();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const game = (data.games || []).find((g: any) =>
-      g.gameType === 1 && (g.homeTeam?.abbrev === abbrev || g.awayTeam?.abbrev === abbrev) && g.gameState !== 'FINAL' && g.gameState !== 'OFF'
+      g.gameType === 1 && (g.homeTeam?.abbrev === abbrev || g.awayTeam?.abbrev === abbrev) && g.gameState !== 'FINAL' && g.gameState !== 'OFF' && g.gameState !== 'OVER'
     );
     if (!game) return null;
     const isHome = game.homeTeam.abbrev === abbrev;

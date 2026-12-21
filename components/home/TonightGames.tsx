@@ -20,7 +20,7 @@ async function nhlGames(today: string): Promise<TonightGame[]> {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return (data.games || []).map((g: any): TonightGame => {
       const live = g.gameState === 'LIVE' || g.gameState === 'CRIT';
-      const final = g.gameState === 'FINAL' || g.gameState === 'OFF';
+      const final = g.gameState === 'FINAL' || g.gameState === 'OFF' || g.gameState === 'OVER';
       const time = g.startTimeUTC
         ? new Date(g.startTimeUTC).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })
         : undefined;

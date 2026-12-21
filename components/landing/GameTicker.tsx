@@ -37,7 +37,7 @@ function getStatusLabel(game: TickerGame): { text: string; isLive: boolean } {
     return { text: `${periodLabel} ${time}`, isLive: true };
   }
 
-  if (state === 'FINAL' || state === 'OFF') {
+  if (state === 'FINAL' || state === 'OFF' || state === 'OVER') {
     const ot = game.gameOutcome?.lastPeriodType;
     if (ot === 'OT') return { text: 'F/OT', isLive: false };
     if (ot === 'SO') return { text: 'F/SO', isLive: false };
@@ -158,7 +158,7 @@ export default function GameTicker() {
       >
         {games.map((game) => {
           const status = getStatusLabel(game);
-          const isFinal = game.gameState === 'FINAL' || game.gameState === 'OFF';
+          const isFinal = game.gameState === 'FINAL' || game.gameState === 'OFF' || game.gameState === 'OVER';
           const isUpcoming = game.gameState === 'FUT' || game.gameState === 'PRE';
           const awayWon = isFinal && game.awayTeam.score > game.homeTeam.score;
           const homeWon = isFinal && game.homeTeam.score > game.awayTeam.score;

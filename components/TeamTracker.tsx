@@ -198,7 +198,7 @@ export default function TeamTracker({
         const h2hByOpponent = new Map<string, { wins: number; losses: number; otLosses: number; gamesPlayed: number }>();
         for (const g of (scheduleData?.games || []) as ScheduleGame[]) {
           if (g.gameType !== 2) continue;
-          if (g.gameState !== 'FINAL' && g.gameState !== 'OFF') continue;
+          if (g.gameState !== 'FINAL' && g.gameState !== 'OFF' && g.gameState !== 'OVER') continue;
           const isHome = g.homeTeam.abbrev === myAbbrev;
           const myScore = isHome ? g.homeTeam.score ?? 0 : g.awayTeam.score ?? 0;
           const oppScore = isHome ? g.awayTeam.score ?? 0 : g.homeTeam.score ?? 0;

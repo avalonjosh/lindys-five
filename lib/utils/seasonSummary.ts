@@ -42,7 +42,7 @@ const ROUND_LABELS: Record<number, string> = {
   4: 'Stanley Cup Final',
 };
 
-const FINAL_STATES = new Set(['FINAL', 'OFF']);
+const FINAL_STATES = new Set(['FINAL', 'OFF', 'OVER']);
 
 function teamNameFromAbbrev(abbrev: string): string {
   const team = Object.values(TEAMS).find((t) => t.abbreviation === abbrev);

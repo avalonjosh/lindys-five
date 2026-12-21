@@ -156,7 +156,7 @@ export default function SeriesCard({ matchup, compact }: SeriesCardProps) {
       {/* Game results + next game */}
       {!compact && (
         <div className="px-4 pb-3 space-y-1">
-          {games.filter(g => g.gameState === 'FINAL' || g.gameState === 'OFF' || g.gameState === 'LIVE' || g.gameState === 'CRIT').map(g => (
+          {games.filter(g => g.gameState === 'FINAL' || g.gameState === 'OFF' || g.gameState === 'OVER' || g.gameState === 'LIVE' || g.gameState === 'CRIT').map(g => (
             <Link
               key={g.gameId}
               href={`/nhl/scores/${g.gameId}`}

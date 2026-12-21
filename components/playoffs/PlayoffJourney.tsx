@@ -86,7 +86,7 @@ const NEXT_ROUND_LABEL: Record<number, string> = {
 };
 
 function gameOutcomeForTeam(game: JourneyGame, teamAbbrev: string): 'W' | 'L' | null {
-  const isFinal = game.gameState === 'FINAL' || game.gameState === 'OFF';
+  const isFinal = game.gameState === 'FINAL' || game.gameState === 'OFF' || game.gameState === 'OVER';
   if (!isFinal || game.homeTeam.score == null || game.awayTeam.score == null) return null;
   const teamScore = game.homeTeam.abbrev === teamAbbrev ? game.homeTeam.score : game.awayTeam.score;
   const oppScore = game.homeTeam.abbrev === teamAbbrev ? game.awayTeam.score : game.homeTeam.score;
@@ -686,7 +686,7 @@ function PlayoffGameBox({
 }) {
   const router = useRouter();
   const outcome = gameOutcomeForTeam(g, teamAbbrev);
-  const isFinal = g.gameState === 'FINAL' || g.gameState === 'OFF';
+  const isFinal = g.gameState === 'FINAL' || g.gameState === 'OFF' || g.gameState === 'OVER';
   const isLive = g.gameState === 'LIVE' || g.gameState === 'CRIT';
   const isTbd = g.gameScheduleState === 'TBD';
   const isPending = !isFinal && !isLive;
