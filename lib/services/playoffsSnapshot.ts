@@ -148,6 +148,29 @@ export async function fetchPlayoffsSnapshot(season: string = getCurrentNHLSeason
   return { bracket, standings, cupOdds, hasLiveGames };
 }
 
+// The NHL publishes a projected "if the playoffs started today" bracket in the
+// carousel during the regular season (every series 0-0, no games). Only treat
+// the carousel as the real playoffs once a series has a win, or the regular
+// season end date has passed (covers the days before Game 1).
+export async function playoffsUnderway(
+  season: string,
+  rounds: Array<{ series?: Array<{ topSeed?: { wins?: number }; bottomSeed?: { wins?: number } }> }>
+): Promise<boolean> {
+  const series = rounds.flatMap((r) => r.series || []);
+  if (series.length === 0) return false;
+  if (series.some((s) => (s.topSeed?.wins || 0) > 0 || (s.bottomSeed?.wins || 0) > 0)) return true;
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  try {
+    const res = await fetch(`${NHL_API}/schedule/${today}`, { next: { revalidate: 3600 } });
+    if (!res.ok) return false;
+    const data = await res.json();
+    const end: string | undefined = data.regularSeasonEndDate;
+    return !!end && end.slice(0, 4) === season.slice(4, 8) && today > end;
+  } catch {
+    return false;
+  }
+}
+
 // Assemble the bracket from /playoff-series/carousel/{season} + per-series schedules.
 // Don't use /playoff-bracket: it wants the season end year and returns a different shape.
 // `init` applies to the carousel fetch; returns empty rounds when no playoffs exist yet.
@@ -161,6 +184,7 @@ export async function fetchPlayoffBracket(
 
   const carousel = await carouselRes.json();
   const carouselRounds: CarouselRound[] = carousel.rounds || [];
+  if (!(await playoffsUnderway(season, carouselRounds))) return empty;
 
   const rounds = await Promise.all(
     carouselRounds.map(async (round) => {

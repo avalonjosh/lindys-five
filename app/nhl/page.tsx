@@ -5,6 +5,7 @@ import FavoriteTeamsGrid from '@/components/landing/FavoriteTeamsGrid';
 import GameTicker from '@/components/landing/GameTicker';
 import SiteFooter from '@/components/SiteFooter';
 import { resolveSeasonContext } from '@/lib/utils/seasonContext';
+import { playoffsUnderway } from '@/lib/services/playoffsSnapshot';
 
 export const revalidate = 300;
 
@@ -19,8 +20,7 @@ async function isPlayoffsActive(season: string): Promise<boolean> {
     clearTimeout(timeout);
     if (!res.ok) return false;
     const data = await res.json();
-    const rounds = data?.rounds || [];
-    return rounds.some((r: { series?: unknown[] }) => r.series && r.series.length > 0);
+    return await playoffsUnderway(season, data?.rounds || []);
   } catch {
     return false;
   }

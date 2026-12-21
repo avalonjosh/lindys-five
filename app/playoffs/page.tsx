@@ -20,6 +20,7 @@ import PlayoffBracketClient from '@/components/playoffs/PlayoffBracketClient';
 import GameTicker from '@/components/landing/GameTicker';
 import { getCurrentNHLSeason, getCurrentSeasonGameCount, formatSeasonEndYear } from '@/lib/utils/season';
 import { getPlayoffsOutcome, getFinalStandings } from '@/lib/services/nhlOffseason';
+import { playoffsUnderway } from '@/lib/services/playoffsSnapshot';
 
 export const revalidate = 60;
 
@@ -120,6 +121,7 @@ async function fetchBracket(): Promise<PlayoffBracketResponse | null> {
     if (!carouselRes.ok) return null;
     const carousel = await carouselRes.json();
     const carouselRounds: CarouselRound[] = carousel.rounds || [];
+    if (!(await playoffsUnderway(SEASON, carouselRounds))) return null;
 
     // For each round × series, fetch the detail endpoint in parallel for the full game list
     const rounds = await Promise.all(
