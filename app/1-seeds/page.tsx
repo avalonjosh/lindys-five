@@ -5,7 +5,7 @@ import NFLLogo from '@/components/nfl/resting/NFLLogo';
 import TileBoard from '@/components/nfl/resting/TileBoard';
 import TeamCards from '@/components/nfl/resting/TeamCards';
 import QualityLuckChart from '@/components/nfl/resting/QualityLuckChart';
-import { BILLS_NOW, FIRST_SEASON, LAST_SEASON, ONE_SEED_TEAMS, type Finish, type OneSeedTeam } from '@/lib/data/nflOneSeedsRest';
+import { BILLS_NOW, COMPARISON_GROUPS, type ComparisonGroup, FIRST_SEASON, LAST_SEASON, ONE_SEED_TEAMS, type Finish, type OneSeedTeam } from '@/lib/data/nflOneSeedsRest';
 import {
   FINISH_ORDER,
   FINISH_STYLE,
@@ -129,6 +129,57 @@ function GroupRows({ rows }: { rows: GroupRow[] }) {
   );
 }
 
+const COMPARE_COLUMNS: { key: 'lostFirst' | 'reachedSB' | 'wonSB'; label: string; short: string }[] = [
+  { key: 'lostFirst', label: 'Lost first game', short: 'Lost first' },
+  { key: 'reachedSB', label: 'Reached Super Bowl', short: 'Reached SB' },
+  { key: 'wonSB', label: 'Won Super Bowl', short: 'Won SB' },
+];
+
+function CompareRows({ rows }: { rows: ComparisonGroup[] }) {
+  return (
+    <>
+      <div className="hidden grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] items-end gap-2.5 border-b border-[#e4e4e2] px-2.5 py-2 text-xs font-semibold leading-tight text-[#5c5c5c] sm:grid">
+        <div>Group</div>
+        {COMPARE_COLUMNS.map((c) => (
+          <div key={c.key} style={c.key === 'reachedSB' ? { color: '#1a7f3c' } : undefined}>
+            {c.label}
+          </div>
+        ))}
+      </div>
+      {rows.map((r, i) => (
+        <div
+          key={r.label}
+          className={`grid grid-cols-3 items-end gap-1.5 border-b border-[#e4e4e2] px-2.5 py-2.5 sm:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] sm:gap-2.5 ${i % 2 ? '' : 'bg-[#f5f5f4]'}`}
+        >
+          <div className="col-span-3 sm:col-span-1">
+            <b className="block font-semibold leading-tight text-[#1c1c1c]">{r.label}</b>
+            <span className="text-xs text-[#5c5c5c]">
+              {r.teams} teams{r.sub ? `. ${r.sub}` : ''}
+            </span>
+          </div>
+          {COMPARE_COLUMNS.map((col) => {
+            const v = r[col.key];
+            return (
+              <div key={col.key}>
+                <span className="block text-[11px] leading-tight text-[#5c5c5c] sm:hidden">{col.short}</span>
+                <b className="block text-xl leading-none sm:text-2xl" style={{ ...FONT, color: col.key === 'reachedSB' ? '#1a7f3c' : undefined }}>
+                  {pct(v, r.teams)}%
+                </b>
+                <span className="block text-xs text-[#5c5c5c]">
+                  {v} of {r.teams}
+                </span>
+                <span className="mt-1.5 block h-1.5 overflow-hidden rounded bg-[#ebebea]">
+                  <span className="block h-full" style={{ width: `${pct(v, r.teams)}%`, background: '#1a7f3c' }} />
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </>
+  );
+}
+
 function ChampStar({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true" className={className}>
@@ -207,6 +258,16 @@ export default function RestingStartersPage() {
       ],
     },
   ];
+
+  const early: ComparisonGroup = {
+    label: '1 seeds that clinched early',
+    sub: 'The teams on this page',
+    teams: N,
+    lostFirst: all['lost-first'],
+    reachedSB: reached(T),
+    wonSB: all['won-sb'],
+  };
+  const others = COMPARISON_GROUPS[0];
 
   const figs = [
     { big: String(N), text: '1 seeds clinched early', sub: `since ${FIRST_SEASON}` },
@@ -329,6 +390,20 @@ export default function RestingStartersPage() {
             {won(byUse.play)} of {byUse.play.length}, QBs rested throughout won {won(byUse.rest)} of {byUse.rest.length}, and the{' '}
             {byUse.mix.length} mixed teams won {none(won(byUse.mix))}.
           </div>
+
+          <h3 className="mt-6 text-xl text-[#1c1c1c]" style={FONT}>
+            For comparison: other playoff teams, {FIRST_SEASON} to {LAST_SEASON}
+          </h3>
+          <div className="mt-2 border-t-2 border-[#1c1c1c]">
+            <CompareRows rows={[early, ...COMPARISON_GROUPS]} />
+          </div>
+          <p className="mt-2.5 max-w-3xl text-sm text-[#5c5c5c]">
+            Early clinchers still did far better than other playoff teams, but they reached and won the Super Bowl less often than
+            1 seeds that had to play for it in the final week ({pct(early.reachedSB, early.teams)}% against{' '}
+            {pct(others.reachedSB, others.teams)}%, and {pct(early.wonSB, early.teams)}% against {pct(others.wonSB, others.teams)}
+            %). A team&apos;s first game is the Divisional round if it had a bye. 2 seeds had a bye until 2020, when the playoffs
+            grew to 7 teams a conference and only 1 seeds kept one.
+          </p>
 
           <div className="mt-6 grid grid-cols-1 gap-7 md:grid-cols-2">
             <div>
@@ -495,6 +570,7 @@ export default function RestingStartersPage() {
               that season. For example, the 2018 Saints were 4th in the original final table and are 2nd in the later version used
               here.
             </li>
+            <li>Comparison rows: every playoff team&apos;s seed and result, from each season&apos;s Wikipedia playoff page for 1990 to 2001 and nflverse standings data for 2002 to 2025.</li>
             <li>Clinch dates: news coverage and Wikipedia season pages, checked against the standings. A few early dates come from working through that season&apos;s standings and tiebreakers, with no news story from the day: the 1990 49ers and Bills, 1991 Washington, and the 1994 Steelers and 49ers.</li>
             {T.some((t) => t.luckIsEstimate) && (
               <li>Expected wins for the {names(T.filter((t) => t.luckIsEstimate))} are estimates and are marked &quot;about&quot;.</li>

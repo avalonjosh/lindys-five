@@ -57,6 +57,26 @@ export const BILLS_NOW = {
 };
 
 /** Newest first. */
+/** Other playoff teams, 1990 to 2025, for the comparison table. Seeds and results from each
+ *  season's Wikipedia playoff page (1990 to 2001) and nflverse standings (2002 to 2025). */
+export interface ComparisonGroup {
+  label: string;
+  sub?: string;
+  teams: number;
+  lostFirst: number;
+  reachedSB: number;
+  wonSB: number;
+}
+
+export const COMPARISON_GROUPS: ComparisonGroup[] = [
+  { label: 'Other 1 seeds', sub: 'Clinched in the final week', teams: 34, lostFirst: 8, reachedSB: 20, wonSB: 9 },
+  { label: 'All 1 seeds', teams: 72, lostFirst: 19, reachedSB: 37, wonSB: 16 },
+  { label: '2 seeds with a bye', sub: '1990 to 2019', teams: 60, lostFirst: 15, reachedSB: 17, wonSB: 8 },
+  { label: '2 seeds without a bye', sub: '2020 to 2025', teams: 12, lostFirst: 1, reachedSB: 2, wonSB: 1 },
+  { label: 'Seeds 3 to 7', teams: 300, lostFirst: 155, reachedSB: 16, wonSB: 11 },
+  { label: 'Every non-1 seed', teams: 372, lostFirst: 171, reachedSB: 35, wonSB: 20 },
+];
+
 export const ONE_SEED_TEAMS: OneSeedTeam[] = [
   {
     year: 2024,
